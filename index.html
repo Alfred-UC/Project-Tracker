@@ -1778,8 +1778,13 @@ function coChips(g, total) {
   return '<div class="fchips cofilter" role="group" aria-label="Show projects by company">' + chip(null, 'All', total) +
     g.keys.map(function (k) { return chip(k, g.label[k], g.n[k], g.title[k]); }).join('') + '</div>';
 }
+/** The Projects screen's order: by name, A to Z (case ignored, numbers in names read as numbers), then by job number. */
+function byName(a, b) {
+  var o = { sensitivity: 'base', numeric: true };
+  return (a.name || 'Untitled project').localeCompare(b.name || 'Untitled project', 'en', o) || String(a.job || '').localeCompare(String(b.job || ''), 'en', o);
+}
 function viewProjects() {
-  var sheet = !PREVIEW, all = state.projects.slice().sort(byJob), list = all;
+  var sheet = !PREVIEW, all = state.projects.slice().sort(byName), list = all;
   // Filter by company once the list has more than one.
   var g = coGroups(all), chips = '', scope = null;
   if (g.keys.length > 1) {
