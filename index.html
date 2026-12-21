@@ -2813,6 +2813,7 @@ var PDF_W = { r: [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,27
 /* ----- procurement export: Excel, CSV and PDF, made on this device (no server, works offline) ----- */
 /** One row per material, in the page's order (to order by urgency, then ordered), as of today. */
 function procExportRows(P) {
+  var td = today();
   return P.toOrder.concat(P.ordered).map(function (x) {
     var r = x.r, st;
     if (x.state === 'late') st = 'Late';
@@ -2824,14 +2825,16 @@ function procExportRows(P) {
     return { x: x, material: x.name, lead: x.lead !== null ? val(r.lead) : '', unit: x.lead !== null ? leadUnitOf(r.leadUnit) : '',
       quote: x.quote === 'yes' ? 'Yes' : 'No', cutlist: x.cut === 'yes' ? 'Yes' : x.cut === 'na' ? 'N/A' : 'No',
       needed: x.needOn, fromStart: x.byStart ? 'Yes' : '', orderBy: x.orderBy, left: x.left, status: st,
-      ordered: r.ordered || '', arrives: x.arrives, notes: String(r.notes || '') };
+      ordered: r.ordered || '', arrives: x.arrives, notes: String(r.notes || ''),
+      // on site if ordered today; once ordered, from the actual order date
+      forecast: x.state === 'ordered' ? x.arrives : x.lead !== null ? addDays(td, x.lead) : '' };
   });
 }
 var PX_COLS = [
   { k: 'material', h: 'Material', w: 34, t: 'wrap' }, { k: 'lead', h: 'Lead Time', w: 10, t: 'num' }, { k: 'unit', h: 'Lead Unit', w: 10 },
   { k: 'quote', h: 'Quote Signed', w: 13 }, { k: 'cutlist', h: 'Cutlist', w: 9 }, { k: 'needed', h: 'Needed On Site', w: 15, t: 'date' },
   { k: 'fromStart', h: 'From Project Start', w: 12 }, { k: 'orderBy', h: 'Order By', w: 14, t: 'date' }, { k: 'left', h: 'Days to Order', w: 12, t: 'days' },
-  { k: 'status', h: 'Status', w: 32 }, { k: 'ordered', h: 'Ordered On', w: 14, t: 'date' }, { k: 'arrives', h: 'Expected On Site', w: 16, t: 'date' },
+  { k: 'status', h: 'Status', w: 32 }, { k: 'ordered', h: 'Ordered On', w: 14, t: 'date' }, { k: 'forecast', h: 'Forecast on Site', w: 16, t: 'date' },
   { k: 'notes', h: 'Notes', w: 50, t: 'wrap' }
 ];
 /** What the file is about: the job, the as-of date and how the dates are worked out. */
@@ -2917,7 +2920,7 @@ function xmlEsc(s) {
 function xlsxCol(i) { var s = ''; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; }
 function excelDate(iso) { var p = iso.split('-'); return (Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(1899, 11, 30)) / 864e5; }
 function procXlsx(rows, meta) {
-  var H = 5, last = H + rows.length, end = xlsxCol(PX_COLS.length - 1), ref = 'A' + H + ':' + end + Math.max(last, H + 1);
+  var H = 6, last = H + rows.length, end = xlsxCol(PX_COLS.length - 1), ref = 'A' + H + ':' + end + Math.max(last, H + 1);
   var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
   function str(ref2, v, s) { return '<c r="' + ref2 + '" s="' + s + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>'; }
   function cell(ci, rn, v, t) {
@@ -2931,6 +2934,8 @@ function procXlsx(rows, meta) {
   var x = ['<row r="1">' + str('A1', 'Procurement log: ' + meta.name, 5) + '</row>',
     '<row r="2">' + str('A2', (meta.job ? meta.job + ' \u00b7 ' : '') + 'As of ' + fmtDate(meta.today), 6) + '</row>',
     '<row r="3">' + str('A3', meta.how, 6) + '</row>',
+    '<row r="4">' + str('A4', 'Forecast on site = ' + fmtDate(meta.today) + ' plus the lead time: the day a material would be on site if ordered today. ' +
+      'For a material already ordered, its order date plus the lead time.', 6) + '</row>',
     '<row r="' + H + '">' + PX_COLS.map(function (c, i) { return str(xlsxCol(i) + H, c.h, 1); }).join('') + '</row>'];
   rows.forEach(function (r, k) {
     var rn = H + 1 + k;
