@@ -643,6 +643,16 @@ details summary { cursor: pointer; font-weight: 700; }
   .tabs button { padding-inline: 9px; }
 }
 
+/* procurement export */
+.xopts { grid-column: 1 / -1; display: grid; gap: 8px; }
+.xopt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: start; padding: 11px 12px; border: 1px solid var(--rule);
+  border-radius: 10px; cursor: pointer; }
+.xopt input { margin: 2px 0 0; width: 18px; height: 18px; accent-color: var(--brand); }
+.xopt b { font-weight: 650; }
+.xopt span { grid-column: 2; color: var(--ink-2); font-size: 13.5px; line-height: 1.35; }
+.xopt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.xnote { grid-column: 1 / -1; margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .grid2 { grid-template-columns: minmax(0, 1fr); }
@@ -734,7 +744,7 @@ var TABLES = Object.keys(SCHEMA.tables);
 var PFX = { budget: 'bud', materials: 'mat', procure: 'prc', equipment: 'eqp', labor: 'lab', plan: 'pln', payroll: 'pay', notes: 'note', steps: 'stp', days: 'day' };
 // pt.cache.v1 held the one-job cache before projects; it is moved to pt.c2._ on first start.
 var KEYS = { conn: 'pt.conn.v1', cacheV1: 'pt.cache.v1', cache: 'pt.c2.', outbox: 'pt.outbox.v2', server: 'pt.server.v2',
-  preview: 'pt.preview.v2', pvList: 'pt.preview.projects.v1', pvData: 'pt.preview.p.', ui: 'pt.ui.v1', me: 'pt.me.v1' };
+  preview: 'pt.preview.v2', pvList: 'pt.preview.projects.v1', pvData: 'pt.preview.p.', ui: 'pt.ui.v1', me: 'pt.me.v1', xfmt: 'pt.export.v1' };
 var SINGLE = '_';   // the project ID used for a one-job sheet
 var STATUS = SCHEMA.statuses || ['Active', 'On Hold', 'Closed'];
 var TABS = [
@@ -2658,7 +2668,9 @@ function viewProcure() {
   var why = procureBlocked(), P = model().procure;
   var h = '<div class="stack"><section class="card"><div class="card-head"><div><h2>Procurement log</h2>' +
     '<p>Order by is the date a material is needed on site, or the project start, less its lead time. Days to order are calendar days from today; below zero, the order is late.</p></div>' +
-    (why ? '' : '<button type="button" class="btn" data-action="new-procure"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add material</button>') + '</div>';
+    (why ? '' : '<div class="btnrow">' + (P.all.length ? '<button type="button" class="btn" data-action="export-procure"><svg viewBox="0 0 24 24"><path d="M12 4v11"/>' +
+      '<path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>Export</button>' : '') +
+      '<button type="button" class="btn" data-action="new-procure"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add material</button></div>') + '</div>';
   if (why === 'script') {
     h += '<div class="cnote"><div><b>The procurement log needs the new script.</b> Paste the new Code.gs into Apps Script and deploy a new version ' +
       '(see the note at the top of the page). Then this page adds the <b>Procurement Log</b> tab to the job\'s sheet.</div></div>';
@@ -2796,6 +2808,448 @@ function formProcure(rec) {
     onDelete: isNew ? null : function () { commit([del('procure', rec.id)], 'Material deleted'); }, deleteLabel: 'Delete material'
   });
 }
+var PDF_W = { r: [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,0,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],
+  b: [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,0,556,0,278,556,500,1000,556,556,333,1000,667,333,1000,0,611,0,0,278,278,500,500,350,556,1000,333,1000,556,333,944,0,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556] };   // Helvetica and Helvetica-Bold widths, WinAnsi codes 32 to 255 (Adobe AFM)
+/* ----- procurement export: Excel, CSV and PDF, made on this device (no server, works offline) ----- */
+/** One row per material, in the page's order (to order by urgency, then ordered), as of today. */
+function procExportRows(P) {
+  return P.toOrder.concat(P.ordered).map(function (x) {
+    var r = x.r, st;
+    if (x.state === 'late') st = 'Late';
+    else if (x.state === 'soon') st = x.left === 0 ? 'Order today' : 'Due within ' + PROC_SOON + ' days';
+    else if (x.state === 'open') st = 'To order';
+    else if (x.state === 'nolead') st = 'No lead time';
+    else if (x.state === 'nodate') st = 'No date to count from';
+    else st = x.late > 0 ? 'Ordered: on site ' + dayCount(x.late) + ' after needed' : 'Ordered';
+    return { x: x, material: x.name, lead: x.lead !== null ? val(r.lead) : '', unit: x.lead !== null ? leadUnitOf(r.leadUnit) : '',
+      quote: x.quote === 'yes' ? 'Yes' : 'No', cutlist: x.cut === 'yes' ? 'Yes' : x.cut === 'na' ? 'N/A' : 'No',
+      needed: x.needOn, fromStart: x.byStart ? 'Yes' : '', orderBy: x.orderBy, left: x.left, status: st,
+      ordered: r.ordered || '', arrives: x.arrives, notes: String(r.notes || '') };
+  });
+}
+var PX_COLS = [
+  { k: 'material', h: 'Material', w: 34, t: 'wrap' }, { k: 'lead', h: 'Lead Time', w: 10, t: 'num' }, { k: 'unit', h: 'Lead Unit', w: 10 },
+  { k: 'quote', h: 'Quote Signed', w: 13 }, { k: 'cutlist', h: 'Cutlist', w: 9 }, { k: 'needed', h: 'Needed On Site', w: 15, t: 'date' },
+  { k: 'fromStart', h: 'From Project Start', w: 12 }, { k: 'orderBy', h: 'Order By', w: 14, t: 'date' }, { k: 'left', h: 'Days to Order', w: 12, t: 'days' },
+  { k: 'status', h: 'Status', w: 32 }, { k: 'ordered', h: 'Ordered On', w: 14, t: 'date' }, { k: 'arrives', h: 'Expected On Site', w: 16, t: 'date' },
+  { k: 'notes', h: 'Notes', w: 50, t: 'wrap' }
+];
+/** What the file is about: the job, the as-of date and how the dates are worked out. */
+function procExportMeta(P) {
+  var s = state.data.settings || {}, td = today(), n = P.all.length, bits = [], ord = [];
+  if (P.late.length) bits.push(P.late.length + ' late');
+  if (P.soon.length) bits.push(P.soon.length + ' due within ' + PROC_SOON + ' days');
+  if (P.nolead.length) bits.push(P.nolead.length + ' with no lead time');
+  if (P.nodate.length) bits.push(P.nodate.length + ' with no date to count from');
+  if (P.lateDelivery.length) ord.push(P.lateDelivery.length + ' on site after ' + (P.lateDelivery.length === 1 ? 'it\'s' : 'they\'re') + ' needed');
+  return {
+    name: String(s.name || '').trim() || 'Project', today: td,
+    job: [s.job ? 'Job ' + s.job : '', s.company || '', s.gc ? 'GC ' + s.gc : ''].filter(Boolean).join(' \u00b7 '),
+    summary: n + ' ' + plural(n, 'material') + ': ' + P.toOrder.length + ' to order' + (bits.length ? ' (' + bits.join(', ') + ')' : '') + ', ' +
+      P.ordered.length + ' ordered' + (ord.length ? ' (' + ord.join(', ') + ')' : '') + '.',
+    how: 'Order by = the date needed on site (blank: the project start' + (P.start ? ', ' + fmtDate(P.start) : ', not set') + ') less the lead time. ' +
+      'Days to order are calendar days from ' + fmtDate(td) + '; below zero, the order is late.',
+    file: function (ext) {
+      var base = ('Procurement Log - ' + (s.job ? s.job + ' ' : '') + (String(s.name || '').trim() || 'Project')).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim();
+      return base.slice(0, 90) + ' - ' + td + '.' + ext;
+    }
+  };
+}
+
+/* CSV: one header row, ISO dates, numbers as numbers; a BOM so Excel reads accents right. */
+function csvCell(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'number') return String(v);
+  var s = String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = '\'' + s;   // never a formula in a spreadsheet
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function procCsv(rows) {
+  var out = [PX_COLS.map(function (c) { return csvCell(c.h); }).join(',')];
+  rows.forEach(function (r) { out.push(PX_COLS.map(function (c) { return csvCell(r[c.k]); }).join(',')); });
+  return '\ufeff' + out.join('\r\n') + '\r\n';
+}
+
+/* Excel: a real .xlsx (a zip of XML parts), stored without compression so it is made in one go on any device. */
+var CRC_T = null;
+function crc32(b) {
+  if (!CRC_T) {
+    CRC_T = [];
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; }
+  }
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i < b.length; i++) crc = CRC_T[(crc ^ b[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function utf8(s) {
+  if (window.TextEncoder) return new TextEncoder().encode(s);
+  var t = unescape(encodeURIComponent(s)), a = new Uint8Array(t.length);
+  for (var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i);
+  return a;
+}
+function zipStore(files) {
+  var parts = [], central = [], off = 0, now = new Date();
+  var tm = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  var dt = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  files.forEach(function (f) {
+    var name = utf8(f.name), data = utf8(f.text), crc = crc32(data);
+    var h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+    h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true);
+    h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true);
+    c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    parts.push(new Uint8Array(h.buffer), name, data);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + data.length;
+  });
+  var size = 0; central.forEach(function (a) { size += a.length; });
+  var e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return parts.concat(central, [new Uint8Array(e.buffer)]);
+}
+function xmlEsc(s) {
+  return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
+    .replace(/[&<>"]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'; });
+}
+function xlsxCol(i) { var s = ''; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; }
+function excelDate(iso) { var p = iso.split('-'); return (Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(1899, 11, 30)) / 864e5; }
+function procXlsx(rows, meta) {
+  var H = 5, last = H + rows.length, end = xlsxCol(PX_COLS.length - 1), ref = 'A' + H + ':' + end + Math.max(last, H + 1);
+  var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  function str(ref2, v, s) { return '<c r="' + ref2 + '" s="' + s + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>'; }
+  function cell(ci, rn, v, t) {
+    var r2 = xlsxCol(ci) + rn;
+    if (v === '' || v === null || v === undefined) return '';
+    if (t === 'date') return '<c r="' + r2 + '" s="2"><v>' + excelDate(v) + '</v></c>';
+    if (t === 'days') return '<c r="' + r2 + '" s="3"><v>' + v + '</v></c>';
+    if (t === 'num') return '<c r="' + r2 + '" s="7"><v>' + v + '</v></c>';
+    return str(r2, v, t === 'wrap' ? 4 : 7);
+  }
+  var x = ['<row r="1">' + str('A1', 'Procurement log: ' + meta.name, 5) + '</row>',
+    '<row r="2">' + str('A2', (meta.job ? meta.job + ' \u00b7 ' : '') + 'As of ' + fmtDate(meta.today), 6) + '</row>',
+    '<row r="3">' + str('A3', meta.how, 6) + '</row>',
+    '<row r="' + H + '">' + PX_COLS.map(function (c, i) { return str(xlsxCol(i) + H, c.h, 1); }).join('') + '</row>'];
+  rows.forEach(function (r, k) {
+    var rn = H + 1 + k;
+    x.push('<row r="' + rn + '">' + PX_COLS.map(function (c, i) { return cell(i, rn, r[c.k], c.t); }).join('') + '</row>');
+  });
+  var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet ' + NS + '>' +
+    '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:' + end + Math.max(last, H) + '"/>' +
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="' + H + '" topLeftCell="A' + (H + 1) + '" activePane="bottomLeft" state="frozen"/>' +
+    '<selection pane="bottomLeft" activeCell="A' + (H + 1) + '" sqref="A' + (H + 1) + '"/></sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="15"/><cols>' +
+    PX_COLS.map(function (c, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + c.w + '" customWidth="1"/>'; }).join('') +
+    '</cols><sheetData>' + x.join('') + '</sheetData><autoFilter ref="' + ref + '"/>' +
+    '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.6" header="0.3" footer="0.3"/>' +
+    '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+    '<headerFooter><oddFooter>&amp;L' + xmlEsc('Procurement log \u00b7 ' + meta.name + ' \u00b7 as of ' + fmtDate(meta.today)) + '&amp;RPage &amp;P of &amp;N</oddFooter></headerFooter></worksheet>';
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="2"><numFmt numFmtId="164" formatCode="mmm d, yyyy"/><numFmt numFmtId="165" formatCode="#,##0;[Red]-#,##0;0"/></numFmts>' +
+    '<fonts count="4"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+    '<font><b/><sz val="14"/><name val="Calibri"/><family val="2"/></font><font><sz val="10"/><color rgb="FF5B6670"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE8ECEF"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
+    '<border><left/><right/><top/><bottom style="thin"><color rgb="FF9AA5AE"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var area = '\'Procurement\'!$A$' + H + ':$' + end + '$' + Math.max(last, H + 1);
+  var book = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook ' + NS + '><bookViews><workbookView/></bookViews>' +
+    '<sheets><sheet name="Procurement" sheetId="1" r:id="rId1"/></sheets><definedNames>' +
+    '<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">' + area + '</definedName>' +
+    '<definedName name="_xlnm.Print_Titles" localSheetId="0">\'Procurement\'!$' + H + ':$' + H + '</definedName></definedNames></workbook>';
+  var REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/', PKG = 'http://schemas.openxmlformats.org/package/2006/relationships';
+  var CT = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  return zipStore([
+    { name: '[Content_Types].xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="' + CT + 'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="' + CT + 'worksheet+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="' + CT + 'styles+xml"/></Types>' },
+    { name: '_rels/.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + PKG + '">' +
+      '<Relationship Id="rId1" Type="' + REL + 'officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: 'xl/workbook.xml', text: book },
+    { name: 'xl/_rels/workbook.xml.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + PKG + '">' +
+      '<Relationship Id="rId1" Type="' + REL + 'worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + REL + 'styles" Target="styles.xml"/></Relationships>' },
+    { name: 'xl/worksheets/sheet1.xml', text: sheet },
+    { name: 'xl/styles.xml', text: styles }
+  ]);
+}
+/* PDF: a plain report in Helvetica (built into every PDF reader, so nothing is embedded), letter size, landscape. */
+var WIN_MAP = { 8364: 128, 8218: 130, 402: 131, 8222: 132, 8230: 133, 8224: 134, 8225: 135, 710: 136, 8240: 137, 352: 138, 8249: 139, 338: 140,
+  381: 142, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151, 732: 152, 8482: 153, 353: 154, 8250: 155, 339: 156,
+  382: 158, 376: 159, 8722: 150, 8208: 45, 8209: 45, 8239: 32, 8201: 32, 8202: 32, 8194: 32, 8195: 32 };
+/** Text as WinAnsi codes; anything the standard fonts can't show becomes "?". */
+function winCodes(s) {
+  s = String(s === undefined || s === null ? '' : s);
+  var out = [];
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    if (c >= 0xD800 && c <= 0xDBFF) { i++; out.push(63); continue; }
+    out.push(c >= 32 && c < 127 ? c : c >= 160 && c <= 255 ? c : c === 9 ? 32 : WIN_MAP[c] || 63);
+  }
+  return out;
+}
+function pdfWidth(codes, bold, size) {
+  var w = bold ? PDF_W.b : PDF_W.r, t = 0;
+  for (var i = 0; i < codes.length; i++) t += w[codes[i] - 32] || 556;
+  return t * size / 1000;
+}
+function pdfStr(codes) {
+  var s = '';
+  for (var i = 0; i < codes.length; i++) {
+    var c = codes[i];
+    s += c === 40 || c === 41 || c === 92 ? '\\' + String.fromCharCode(c) : c > 126 ? '\\' + c.toString(8) : String.fromCharCode(c);
+  }
+  return '(' + s + ')';
+}
+function pdfNum(v) { return String(Math.round(v * 100) / 100); }
+/** Lines of text that fit the width, at most max lines (the last one cut with an ellipsis). */
+function pdfWrap(text, bold, size, width, max) {
+  var lines = [];
+  String(text || '').split(/\r\n|\r|\n/).forEach(function (para) {
+    var words = para.split(/\s+/).filter(Boolean), line = '';
+    words.forEach(function (w) {
+      var t = line ? line + ' ' + w : w;
+      if (pdfWidth(winCodes(t), bold, size) <= width) { line = t; return; }
+      if (line) lines.push(line);
+      while (pdfWidth(winCodes(w), bold, size) > width && w.length > 1) {
+        var k = w.length - 1;
+        while (k > 1 && pdfWidth(winCodes(w.slice(0, k)), bold, size) > width) k--;
+        lines.push(w.slice(0, k)); w = w.slice(k);
+      }
+      line = w;
+    });
+    if (line) lines.push(line);
+  });
+  if (max && lines.length > max) {
+    lines = lines.slice(0, max);
+    var l = lines[max - 1];
+    while (l.length && pdfWidth(winCodes(l + '\u2026'), bold, size) > width) l = l.slice(0, -1);
+    lines[max - 1] = l.replace(/\s+$/, '') + '\u2026';
+  }
+  return lines;
+}
+function pdfFile(pages, title) {
+  var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+  var d = new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  objs.push('<< /Title ' + pdfStr(winCodes(title)) + ' /Producer (Project Tracker) /CreationDate (D:' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) +
+    p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + ') >>');
+  var kids = [];
+  pages.forEach(function (ops) {
+    var c = ops.join('\n');
+    objs.push('<< /Length ' + c.length + ' >>\nstream\n' + c + '\nendstream');
+    objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + objs.length + ' 0 R >>');
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+  var out = '%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n', offs = [];
+  objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  var xref = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map(function (o) { return ('000000000' + o).slice(-10) + ' 00000 n \n'; }).join('') +
+    'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R /Info 5 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  var b = new Uint8Array(out.length);
+  for (var i = 0; i < out.length; i++) b[i] = out.charCodeAt(i) & 255;
+  return [b];
+}
+function procPdf(rows, meta) {
+  var W = 792, H = 612, M = 36, FOOT = 30;
+  var INK = '0.11 0.13 0.16', GREY = '0.42 0.46 0.51', RED = '0.70 0.11 0.11', AMBER = '0.62 0.36 0.02', GREEN = '0.10 0.44 0.25', RULE = '0.80 0.82 0.85', FILL = '0.92 0.93 0.94';
+  var HEADS = { material: 'Material', lead: 'Lead time', quote: 'Quote signed', cut: 'Cutlist', need: 'Needed on site', by: 'Order by', days: 'Days to order',
+    ord: 'Ordered on', site: 'On site around', notes: 'Notes' };
+  // each list shows the columns that matter to it; widths add up to the 720 pt between the margins
+  var LAYOUT = {
+    toOrder: [['material', 170], ['lead', 58], ['quote', 52], ['cut', 50], ['need', 84], ['by', 76], ['days', 60], ['notes', 170]],
+    ordered: [['material', 170], ['lead', 58], ['quote', 52], ['cut', 50], ['need', 84], ['ord', 76], ['site', 90], ['notes', 140]]
+  };
+  var PAD = 4, RPAD = 8, SIZE = 8.5, LEAD = 10.5, SUB = 7, SUBLEAD = 9;   // RPAD: room between right-aligned days and the notes
+  var pages = [], ops, y;
+  function text(s, x, yy, size, bold, color) {
+    ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + pdfNum(size) + ' Tf ' + (color || INK) + ' rg ' + pdfNum(x) + ' ' + pdfNum(yy) + ' Td ' + pdfStr(winCodes(s)) + ' Tj ET');
+  }
+  function rule(yy, color, w) { ops.push((color || RULE) + ' RG ' + pdfNum(w || 0.5) + ' w ' + M + ' ' + pdfNum(yy) + ' m ' + (W - M) + ' ' + pdfNum(yy) + ' l S'); }
+  function fit(s, bold, size, width) { var l = pdfWrap(s, bold, size, width, 1); return l[0] || ''; }
+  function newPage() { ops = []; pages.push(ops); y = H - M; }
+  function colsOf(layout) {
+    var x = M;
+    return layout.map(function (l) { var c = { k: l[0], h: HEADS[l[0]], w: l[1], x: x, right: l[0] === 'days' }; x += l[1]; return c; });
+  }
+  function headRow(cols) {
+    var lab = cols.map(function (c) { return pdfWrap(c.h, true, 7.5, c.w - 2 * PAD, 2); });
+    var h = PAD * 2 + 9 * Math.max.apply(null, lab.map(function (l) { return l.length; }));
+    ops.push(FILL + ' rg ' + M + ' ' + pdfNum(y - h) + ' ' + (W - 2 * M) + ' ' + pdfNum(h) + ' re f');
+    cols.forEach(function (c, i) {
+      lab[i].forEach(function (l, k) {
+        var tw = pdfWidth(winCodes(l), true, 7.5);
+        text(l, c.right ? c.x + c.w - PAD - RPAD - tw : c.x + PAD, y - PAD - 7 - 9 * k, 7.5, true, GREY);
+      });
+    });
+    y -= h;
+    rule(y, '0.60 0.64 0.68', 0.75);
+  }
+  function section(title, n, cols, cont) {
+    text(title + (cont ? ' (continued)' : '  \u00b7  ' + n), M, y - 12, 10, true);
+    y -= 18;
+    headRow(cols);
+  }
+  /** One material's cells, by column: main line(s) and an optional small line under it. */
+  function cellsOf(r, cols) {
+    var x = r.x, urgent = x.state === 'late' || x.state === 'soon', width = {};
+    cols.forEach(function (c) { width[c.k] = c.w - 2 * PAD; });
+    var days = x.left === null ? '\u2013' : (x.left < 0 ? '\u2212' + (-x.left) : String(x.left));
+    return {
+      material: { lines: pdfWrap(r.material, true, SIZE, width.material, 4), bold: true },
+      lead: { t: x.lead !== null ? leadText(x) : '\u2013', color: x.lead !== null ? INK : GREY },
+      quote: { t: r.quote === 'Yes' ? 'Signed' : 'No', color: r.quote === 'Yes' ? GREEN : urgent ? RED : INK, bold: urgent && r.quote !== 'Yes' },
+      cut: { t: r.cutlist === 'Yes' ? 'Ready' : r.cutlist, color: r.cutlist === 'Yes' ? GREEN : r.cutlist === 'N/A' ? GREY : urgent ? RED : INK, bold: urgent && r.cutlist === 'No' },
+      need: { t: r.needed ? fmtDate(r.needed) : '\u2013', sub: r.fromStart ? 'project start' : '', color: r.needed ? INK : GREY },
+      by: { t: r.orderBy ? fmtDate(r.orderBy) : '\u2013', color: r.orderBy ? INK : GREY },
+      days: { t: days, bold: x.left !== null, color: x.state === 'late' ? RED : x.state === 'soon' ? AMBER : x.left === null ? GREY : INK,
+        sub: x.state === 'late' ? 'late' : x.state === 'soon' ? (x.left === 0 ? 'order today' : 'left') : x.state === 'open' ? 'left' : x.state === 'nolead' ? 'no lead time' : 'no date',
+        subColor: x.state === 'late' ? RED : x.state === 'soon' ? AMBER : GREY },
+      ord: { t: r.ordered ? fmtDate(r.ordered) : '' },
+      site: { t: r.arrives ? fmtDate(r.arrives) : '\u2013', sub: x.late > 0 ? dayCount(x.late) + ' after needed' : '', subColor: AMBER,
+        color: x.late > 0 ? AMBER : r.arrives ? INK : GREY, bold: x.late > 0 },
+      notes: width.notes ? { lines: pdfWrap(r.notes, false, SIZE - 0.5, width.notes, 6), size: SIZE - 0.5, color: GREY } : null
+    };
+  }
+  function rowHeight(cells, cols) {
+    var h = 0;
+    cols.forEach(function (col) {
+      var c = cells[col.k] || {}, n = c.lines ? c.lines.length : 1;
+      h = Math.max(h, n * LEAD + (c.sub ? SUBLEAD : 0));
+    });
+    return PAD * 2 + h;
+  }
+  function drawRow(cells, cols, h) {
+    cols.forEach(function (col) {
+      var c = cells[col.k] || {}, size = c.size || SIZE, top = y - PAD - 8;
+      var lines = c.lines || [fit(c.t, c.bold, size, col.w - 2 * PAD)];
+      lines.forEach(function (l, k) {
+        if (!l) return;
+        var tw = pdfWidth(winCodes(l), c.bold, size);
+        text(l, col.right ? col.x + col.w - PAD - RPAD - tw : col.x + PAD, top - LEAD * k, size, c.bold, c.color);
+      });
+      if (c.sub) {
+        var s2 = fit(c.sub, false, SUB, col.w - 2 * PAD), sw = pdfWidth(winCodes(s2), false, SUB);
+        text(s2, col.right ? col.x + col.w - PAD - RPAD - sw : col.x + PAD, top - LEAD * Math.max(lines.length, 1) + 1, SUB, false, c.subColor || GREY);
+      }
+    });
+    y -= h;
+    rule(y);
+  }
+  function table(title, list, layout) {
+    if (!list.length) return;
+    var cols = colsOf(layout);
+    if (y - 18 - 30 - 40 < M + FOOT) newPage();
+    section(title, list.length, cols);
+    list.forEach(function (r) {
+      var cells = cellsOf(r, cols), h = rowHeight(cells, cols);
+      if (y - h < M + FOOT) { newPage(); section(title, 0, cols, true); }
+      drawRow(cells, cols, h);
+    });
+    y -= 14;
+  }
+  newPage();
+  text('Procurement log', M, y - 16, 16, true);
+  var asOf = 'As of ' + fmtDate(meta.today);
+  text(asOf, W - M - pdfWidth(winCodes(asOf), false, 9), y - 14, 9, false, GREY);
+  y -= 34;
+  text(fit(meta.name, true, 11, W - 2 * M), M, y, 11, true);
+  if (meta.job) { y -= 13; text(fit(meta.job, false, 9, W - 2 * M), M, y, 9, false); }
+  pdfWrap(meta.summary, false, 9, W - 2 * M, 2).forEach(function (l, k) { y -= k ? 11 : 14; text(l, M, y, 9, false); });
+  pdfWrap(meta.how, false, 8, W - 2 * M, 3).forEach(function (l) { y -= 11; text(l, M, y, 8, false, GREY); });
+  y -= 16;
+  table('To order', rows.filter(function (r) { return r.x.state !== 'ordered'; }), LAYOUT.toOrder);
+  table('Ordered', rows.filter(function (r) { return r.x.state === 'ordered'; }), LAYOUT.ordered);
+  var foot = fit('Procurement log \u00b7 ' + meta.name + ' \u00b7 as of ' + fmtDate(meta.today), false, 7.5, 500);
+  pages.forEach(function (p, i) {
+    ops = p;
+    text(foot, M, 20, 7.5, false, GREY);
+    var pg = 'Page ' + (i + 1) + ' of ' + pages.length;
+    text(pg, W - M - pdfWidth(winCodes(pg), false, 7.5), 20, 7.5, false, GREY);
+  });
+  return pdfFile(pages, 'Procurement log - ' + meta.name);
+}
+/** Hand a file over: on a phone or tablet, the share sheet (Save to Files, Mail, Messages); elsewhere, a download. */
+function deliverFile(name, type, parts) {
+  var blob = new Blob(parts, { type: type }), file = null;
+  // the preview on claude.ai runs in a frame that can save files only through its host, after the viewer confirms
+  if (PREVIEW && window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(function (dl) {
+      if (!dl) { toast('This preview can\'t save files; the app can.'); return; }
+      return dl.save({ filename: name, data: blob }).then(function () { toast('Exported ' + name); }, function (e) {
+        if (!e || e.code !== 'declined') toast('This preview couldn\'t save the file' + (e && e.message ? ': ' + e.message : '.'));
+      });
+    }, function () { toast('This preview can\'t save files; the app can.'); });
+    return 'preview';
+  }
+  var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (touch && navigator.share && navigator.canShare && typeof File === 'function') {
+    try { file = new File([blob], name, { type: type }); } catch (e) { file = null; }
+    if (file && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(function () { toast('Exported ' + name); }, function (e) {
+        if (!e || e.name !== 'AbortError') downloadBlob(blob, name);
+      });
+      return 'share';
+    }
+  }
+  downloadBlob(blob, name);
+  toast('Exported ' + name);
+  return 'download';
+}
+function downloadBlob(blob, name) {
+  var url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 60000);
+}
+var EXPORT_TYPES = {
+  xlsx: { label: 'Excel (.xlsx)', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    help: 'A formatted sheet: dates as dates, late days in red, filters on the headings. Opens in Excel or Google Sheets.' },
+  pdf: { label: 'PDF', mime: 'application/pdf', help: 'A report to print or send: letter size, landscape, with page numbers.' },
+  csv: { label: 'CSV', mime: 'text/csv', help: 'Plain text with no formatting, for bringing the list into another program.' }
+};
+/** The file for one type, from the list as it stands on this device now. */
+function procExportFile(fmt) {
+  var P = model().procure, rows = procExportRows(P), meta = procExportMeta(P), t = EXPORT_TYPES[fmt] || EXPORT_TYPES.xlsx;
+  var parts = fmt === 'csv' ? [procCsv(rows)] : fmt === 'pdf' ? procPdf(rows, meta) : procXlsx(rows, meta);
+  return { name: meta.file(fmt === 'csv' || fmt === 'pdf' ? fmt : 'xlsx'), type: t.mime, parts: parts };
+}
+function formExport() {
+  var P = model().procure, last = store.get(KEYS.xfmt);
+  if (!EXPORT_TYPES[last]) last = 'xlsx';
+  var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var body = '<div class="xopts" role="radiogroup" aria-label="File type">' + ['xlsx', 'pdf', 'csv'].map(function (k) {
+    var t = EXPORT_TYPES[k];
+    return '<label class="xopt"><input type="radio" name="xfmt" value="' + k + '"' + (k === last ? ' checked' : '') + '><b>' + esc(t.label) + '</b><span>' + esc(t.help) + '</span></label>';
+  }).join('') + '</div>' +
+    '<p class="xnote">' + esc(P.all.length + ' ' + plural(P.all.length, 'material') + ', in the order on this page. Days to order are worked out for today, ' +
+    fmtDate(today()) + ', and stay as they are in the file.' + (touch ? ' The file goes to your share sheet: Save to Files, Mail or Messages.' : '')) + '</p>';
+  openModal({
+    title: 'Export the procurement log', submit: 'Export', body: body,
+    onSubmit: function (f) {
+      var pick = f.querySelector('input[name="xfmt"]:checked'), fmt = pick ? pick.value : 'xlsx';
+      store.set(KEYS.xfmt, fmt);
+      var out;
+      try { out = procExportFile(fmt); } catch (e) { return 'Could not make the file: ' + (e && e.message || e); }
+      deliverFile(out.name, out.type, out.parts);
+    }
+  });
+}
+
 function viewSteps() {
   var m = model(), S = m.steps, why = stepsBlocked();
   var h = '<div class="stack"><section class="card"><div class="card-head"><div><h2>Project steps</h2>' +
@@ -4189,6 +4643,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'new-line') formBudget(null, el.dataset.section);
   else if (a === 'new-material') formMaterial(null);
   else if (a === 'new-procure') formProcure(null);
+  else if (a === 'export-procure') formExport();
   else if (a === 'new-equipment') formEquipment(null);
   else if (a === 'new-crew') formCrewDay();
   else if (a === 'new-payroll') formPayroll(null);
