@@ -569,6 +569,8 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand-text); outline: 2px solid color-mix(in srgb, var(--brand-text) 28%, transparent); outline-offset: 0; }
 .field .inp { position: relative; }
 .field .inp input { padding-right: 44px; }
+.field .inp.acct input { padding-left: 27px; text-align: right; font-variant-numeric: tabular-nums; }
+.field .inp.acct .cur { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
 .field .inp .calc { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 34px; border: 0; border-radius: 5px; background: var(--surface-2);
   color: var(--ink-2); font-weight: 700; font-size: 15px; }
 .field .inp .calc[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-text); }
@@ -3498,7 +3500,7 @@ function viewSetup() {
     fieldHtml({ prefix: 'p_', name: 'start', label: 'Job start', type: 'date', value: s.start }) +
     fieldHtml({ prefix: 'p_', name: 'end', label: 'Job end', type: 'date', value: s.end, disabled: old24,
       help: old24 ? needNew : 'Blank while the job runs. The workday count stops here.' }) +
-    fieldHtml({ prefix: 'p_', name: 'contract', label: 'Base contract', type: 'money', value: s.contract, help: 'Change orders are added on top.' }) +
+    fieldHtml({ prefix: 'p_', name: 'contract', label: 'Base contract', type: 'money', value: s.contract, acct: true, placeholder: '0.00', help: 'Change orders are added on top.' }) +
     gcField('p_', s.gc) + pmField('p_', s.pm) +
     '<div class="form-actions" style="position:static;grid-column:1/-1;border:0;padding:0;margin:0"><span class="form-err" id="projectErr"></span><div class="r"><button type="submit" class="btn primary">Save project</button></div></div>' +
     '</form></section>';
@@ -3773,8 +3775,10 @@ function fieldHtml(f) {
   } else if (f.type === 'date') {
     h += '<input id="' + id + '" name="' + esc(f.name) + '" type="date" value="' + esc(v) + '"' + dis + '>';
   } else if (f.type === 'money' || f.type === 'number') {
-    var t = editText(v), expr = isExpr(t);
-    h += '<div class="inp"><input id="' + id + '" name="' + esc(f.name) + '" type="text" data-num="' + f.type + '" inputmode="' + (expr ? 'text' : 'decimal') + '" value="' + esc(t) + '"' + dis +
+    var t = editText(v), expr = isExpr(t), acct = f.type === 'money' && f.acct;
+    if (acct && !expr) t = acctText(t);
+    h += '<div class="inp' + (acct ? ' acct' : '') + '">' + (acct ? '<span class="cur" aria-hidden="true">$</span>' : '') +
+      '<input id="' + id + '" name="' + esc(f.name) + '" type="text" data-num="' + f.type + '"' + (acct ? ' data-acct="1"' : '') + ' inputmode="' + (expr ? 'text' : 'decimal') + '" value="' + esc(t) + '"' + dis +
       (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + ' aria-describedby="' + id + '_h"><button type="button" class="calc" data-action="calc" data-for="' + id + '" aria-pressed="' + expr + '" aria-label="Type a formula" title="Type a formula, e.g. =1450/4000">=</button></div>';
   } else {
     h += '<input id="' + id + '" name="' + esc(f.name) + '" type="text" value="' + esc(v) + '"' + dis + (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + (f.list ? ' list="' + id + '_l"' : '') + '>';
@@ -3808,6 +3812,18 @@ function closeModal() {
   form.spec = null;
   if (form.opener && form.opener.focus && document.contains(form.opener)) form.opener.focus();
 }
+/** An amount as the accounting format shows it, without the $ (the field shows that on its own): 1234.5 is "1,234.50".
+    More decimals than two stay, so a saved amount never changes by being shown. Anything that isn't a plain number stays as it is. */
+function acctText(raw) {
+  var p = parseNumField(raw);
+  if (!p.ok || p.value === '' || isExpr(p.value)) return String(raw === null || raw === undefined ? '' : raw);
+  return Number(p.num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 10 });
+}
+/** An accounting field is edited as shown ($ and commas are fine to type or leave) and tidied when you leave it. */
+document.addEventListener('focusout', function (e) {
+  var el = e.target;
+  if (el && el.dataset && el.dataset.acct) el.value = acctText(el.value);
+});
 function liveNum(inp) {
   var hint = document.getElementById(inp.id + '_h'), base = hint ? hint.textContent : '';
   inp.dataset.help = base;
@@ -4381,7 +4397,7 @@ function formNewProject() {
     pmField('f_', atList() && state.ui.pmFilter ? pmGroups(state.projects).label[state.ui.pmFilter] || '' : '', true) +
     fieldHtml({ name: 'address', label: 'Address', value: '', full: true }) +
     fieldHtml({ name: 'start', label: 'Job start', type: 'date', value: '' }) +
-    fieldHtml({ name: 'contract', label: 'Base contract', type: 'money', value: '', help: 'Change orders are added on top. You can fill this in later.' }) +
+    fieldHtml({ name: 'contract', label: 'Base contract', type: 'money', value: '', acct: true, placeholder: '0.00', help: 'Change orders are added on top. You can fill this in later.' }) +
     fieldHtml({ name: 'copyFrom', label: 'Copy budget lines from', type: 'select', value: last ? last.id : '', options: sourceOptions(), full: true }) +
     '<div class="checks" id="copyChecks">' +
     '<label class="toggle"><input type="checkbox" name="cpGen" checked> General requirements lines</label>' +
