@@ -712,6 +712,76 @@ details summary { cursor: pointer; font-weight: 700; }
 .bring .bring-on b { font-weight: 700; }
 .bring-meta { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; display: grid; gap: 2px; }
 .bring-meta .n { color: var(--ink-3); }
+/* ---------- Steps table on the Projects screen (3.4) ---------- */
+.ptools .grow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ptools .grow .search { flex: 1 1 220px; width: auto; }
+.ptools .seg { flex: none; }
+.sx-card { padding: 0; overflow: hidden; }
+.sx-wrap { overflow: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+.sx-wrap:focus-visible { outline: 2px solid var(--brand-text); outline-offset: -2px; }
+.sx { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 13.5px; }
+.sx th, .sx td { padding: 0; border-bottom: 1px solid var(--rule); background: var(--surface); font-weight: inherit; }
+.sx thead th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; border-bottom: 1px solid var(--ink-3); }
+.sx-h { width: 62px; min-width: 62px; max-width: 62px; }
+.sx-h.sx-own { width: 68px; min-width: 68px; max-width: 68px; }
+.sx-h span { display: block; padding: 12px 2px 10px; font-size: 12px; font-weight: 700; font-stretch: 75%; line-height: 1.2; color: var(--ink-2); text-align: center; overflow-wrap: normal; }
+.sx-proj { position: sticky; left: 0; z-index: 1; width: 200px; min-width: 200px; max-width: 200px; text-align: left; border-right: 1px solid var(--rule); }
+.sx thead .sx-proj { z-index: 3; padding: 12px 14px 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.sx-proj[data-co] { box-shadow: inset 4px 0 0 var(--co); }
+.sx-proj[data-co="uc"] { --co: var(--co-uc); }
+.sx-proj[data-co="asf"] { --co: var(--co-asf); }
+.sx-name { display: grid; gap: 1px; width: 100%; min-height: 58px; padding: 9px 14px; border: 0; border-radius: 0; background: transparent; text-align: left; color: var(--ink); }
+.sx-name .j { font-stretch: 78%; font-weight: 700; font-size: 12.5px; color: var(--ink-2); letter-spacing: .03em; }
+.sx-name .nm { font-weight: 700; font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.sx-name .dn { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.sx-proj.closed .nm { color: var(--ink-2); }
+@media (hover: hover) { .sx-name:hover .nm { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); } }
+.sx-c { text-align: center; vertical-align: middle; }
+.sx-btn { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; width: 100%; min-height: 58px; padding: 8px 4px; border: 0; border-radius: 0;
+  background: transparent; color: var(--ink-2); }
+@media (hover: hover) { button.sx-btn:hover { background: var(--surface-2); } button.sx-btn:hover .sx-box { border-color: var(--good); } }
+.sx-btn.is-off { opacity: .6; }
+.sx-box { display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--ink-3); border-radius: 6px; background: var(--surface); color: transparent; }
+.sx-box svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.is-done .sx-box { border-color: var(--good); background: var(--good); color: var(--surface); }
+.is-next .sx-box { border-color: var(--brand-text); }
+.sx-d { font-size: 11.5px; line-height: 1.1; white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sx-d.nx { color: var(--brand-text); font-weight: 700; }
+.sx-na { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--ink-3); }
+.is-na .sx-btn { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--surface-2) 5px 9px); }
+.sx-dash { color: var(--ink-3); }
+.sx-w { position: absolute; top: 7px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.sx-own .sx-frac { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx-own.is-done .sx-frac { color: var(--good); }
+.sx .sx-g th { position: static; background: var(--surface-2); text-align: left; border-bottom: 1px solid var(--rule); }
+.sx-gl { position: sticky; left: 0; display: inline-flex; gap: 8px; align-items: baseline; padding: 9px 14px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.sx-gl .n { color: var(--ink-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx-fold { position: sticky; left: 0; display: inline-flex; gap: 4px; align-items: baseline; padding: 0 14px 0 0; border: 0; background: transparent; color: var(--ink); }
+.sx-fold .sx-gl { position: static; }
+.sx-tg { color: var(--brand-text); font-size: 13px; font-weight: 600; }
+.sx-msg { text-align: left; }
+.sx-msg span { position: sticky; left: 200px; display: inline-block; padding: 10px 14px; color: var(--ink-3); font-size: 13.5px; }
+.sx-foot { margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
+.sx-ask { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface-2); }
+.sx-ask div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.sx-ask .k { color: var(--ink-3); font-size: 13px; font-weight: 600; }
+.sx-ask b { font-size: 15.5px; overflow-wrap: anywhere; }
+.sx-note { padding: 4px 0 2px; color: var(--ink-2); font-size: 14.5px; overflow-wrap: anywhere; }
+.sx-ownlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.sx-ownlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 2px; border-bottom: 1px solid var(--rule); }
+.sx-ownlist .t { font-weight: 600; overflow-wrap: anywhere; }
+.sx-ownlist .s { color: var(--ink-2); font-size: 13.5px; white-space: nowrap; }
+.sx-ownlist .is-done .s { color: var(--good); font-weight: 600; }
+.sx-ownlist .is-na .t { color: var(--ink-3); text-decoration: line-through; }
+.sx-ownlist .n { grid-column: 1 / -1; color: var(--ink-3); font-size: 13px; }
+@media (max-width: 700px) {
+  .sx-proj { width: 150px; min-width: 150px; max-width: 150px; }
+  .sx-msg span { left: 150px; }
+  .sx-h span { padding: 10px 2px 8px; font-size: 11.5px; }
+  .sx-name { padding: 8px 10px; }
+  .sx-name .nm { font-size: 13.5px; }
+  .sx-wrap { max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
@@ -757,7 +827,7 @@ img { max-width: 100%; }
 (function () {
 'use strict';
 var CONFIG = {"mode":"sheet","title":"Project Tracker"};
-var SCHEMA = {"app":"project-tracker","version":"3.3.0","sections":["General Requirements","Scope","Change Orders"],"types":["Labor","Material","Equipment","General"],"sources":["Manual","Material Log","Equipment Log","Payroll"],"tables":{"budget":{"sheet":"Budget","cols":[{"key":"section","header":"Section","type":"text","width":160,"valid":{"list":"sections"}},{"key":"code","header":"Cost Code","type":"text","width":90},{"key":"item","header":"Item","type":"text","width":290},{"key":"type","header":"Type","type":"text","width":80,"valid":{"list":"types"}},{"key":"estimate","header":"Estimate","type":"money","width":120},{"key":"source","header":"Cost Source","type":"text","width":110,"valid":{"list":"sources"}},{"key":"cost","header":"Manual Cost","type":"money","width":120},{"key":"costCalc","header":"Cost","type":"money","width":120,"computed":"=IF({source}=\"Material Log\",IF({item}=\"\",0,SUMIF({materials.item:col},{item},{materials.total:col})),IF({source}=\"Equipment Log\",IF({item}=\"\",0,SUMIF({equipment.item:col},{item},{equipment.total:col})),IF({source}=\"Payroll\",IF({code}=\"\",0,SUMIF({payroll.code:col},{code},{payroll.cost:col})),N({cost}))))"},{"key":"balance","header":"Balance","type":"money","width":120,"computed":"=N({estimate})-N({costCalc})"},{"key":"notes","header":"Notes","type":"text","width":380},{"key":"sort","header":"Sort","type":"number","width":60},{"key":"id","header":"ID","type":"id","width":110}]},"materials":{"sheet":"Materials","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"desc","header":"Description","type":"text","width":320},{"key":"qty","header":"Quantity","type":"number","width":90},{"key":"uom","header":"UoM","type":"text","width":70},{"key":"rate","header":"Unit Rate","type":"rate","width":110},{"key":"total","header":"Total Cost","type":"money","width":120,"computed":"=N({qty})*N({rate})"},{"key":"item","header":"Budget Item","type":"text","width":270,"valid":{"ref":"budget.item"}},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"id","header":"ID","type":"id","width":110}]},"procure":{"sheet":"Procurement Log","cols":[{"key":"material","header":"Material","type":"text","width":240},{"key":"lead","header":"Lead Time","type":"number","width":85},{"key":"leadUnit","header":"Lead Unit","type":"text","width":85,"valid":{"list":"leadUnits"}},{"key":"quote","header":"Quote Signed","type":"text","width":100,"valid":{"list":"yesNo"}},{"key":"cutlist","header":"Cutlist","type":"text","width":80,"valid":{"list":"yesNoNa"}},{"key":"needed","header":"Needed On Site","type":"date","width":115},{"key":"ordered","header":"Ordered On","type":"date","width":100},{"key":"orderBy","header":"Order By","type":"date","width":100,"computed":"=IF(N({lead})<=0,\"\",IF(N({needed})>0,N({needed})-ROUNDUP(N({lead})*IF(UPPER(LEFT({leadUnit},1))=\"D\",1,7),0),IF(IFERROR(N({settings:Project Start}),0)>0,N({settings:Project Start})-ROUNDUP(N({lead})*IF(UPPER(LEFT({leadUnit},1))=\"D\",1,7),0),\"\")))"},{"key":"daysLeft","header":"Days to Order","type":"dayCount","width":105,"computed":"=IF(OR(N({ordered})>0,NOT(ISNUMBER({orderBy}))),\"\",{orderBy}-TODAY())"},{"key":"arrives","header":"Expected Delivery","type":"date","width":125,"computed":"=IF(AND(N({ordered})>0,N({lead})>0),N({ordered})+ROUNDUP(N({lead})*IF(UPPER(LEFT({leadUnit},1))=\"D\",1,7),0),\"\")"},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"schedId","header":"Schedule ID","type":"text","width":110},{"key":"id","header":"ID","type":"id","width":110}]},"equipment":{"sheet":"Equipment","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"offDate","header":"Off-Rent Date","type":"date","width":110},{"key":"desc","header":"Equipment","type":"text","width":260},{"key":"vendor","header":"Vendor","type":"text","width":160},{"key":"qty","header":"Quantity","type":"number","width":90},{"key":"unit","header":"Unit","type":"text","width":90,"valid":{"list":"units"}},{"key":"rate","header":"Unit Rate","type":"rate","width":110},{"key":"total","header":"Total Cost","type":"money","width":120,"computed":"=N({qty})*N({rate})"},{"key":"item","header":"Budget Item","type":"text","width":220,"valid":{"ref":"budget.item"}},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"id","header":"ID","type":"id","width":110}]},"labor":{"sheet":"Labor Log","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"code","header":"Cost Code","type":"text","width":100,"valid":{"ref":"budget.code"}},{"key":"crew","header":"Workers","type":"number","width":80,"aliases":["# Labor"]},{"key":"output","header":"Output","type":"number","width":90},{"key":"notes","header":"Notes","type":"text","width":320},{"key":"hours","header":"Hours","type":"number","width":70,"legacy":true},{"key":"hrate","header":"Rate/Hr","type":"money","width":90,"legacy":true},{"key":"rate","header":"Rate/Day","type":"money","width":100,"legacy":true},{"key":"total","header":"Total","type":"money","width":110,"legacy":true},{"key":"id","header":"ID","type":"id","width":110}]},"plan":{"sheet":"Production Plan","cols":[{"key":"code","header":"Cost Code","type":"text","width":100,"valid":{"ref":"budget.code"}},{"key":"unit","header":"Unit","type":"text","width":70},{"key":"qty","header":"Total Qty","type":"number","width":100},{"key":"crew","header":"Planned Crew","type":"number","width":100},{"key":"days","header":"Planned Days","type":"number","width":100},{"key":"perDay","header":"Crew Output/Day","type":"number","width":120},{"key":"start","header":"Count From","type":"date","width":100},{"key":"budDays","header":"Budgeted Days","type":"qty","width":110,"computed":"=IF(N({days})>0,N({days}),IF(AND(N({qty})>0,N({perDay})>0),N({qty})/N({perDay}),\"\"))"},{"key":"planOut","header":"Planned Output/Day","type":"qty","width":130,"computed":"=IF(AND(N({qty})>0,N({budDays})>0),N({qty})/N({budDays}),\"\")"},{"key":"workerDays","header":"Worker-Days","type":"qty","width":100,"computed":"=IF({code}=\"\",0,SUMIFS({labor.crew:col},{labor.code:col},{code},{labor.date:col},\">=\"&N({start})))"},{"key":"installed","header":"Installed","type":"qty","width":100,"computed":"=IF({code}=\"\",0,SUMIFS({labor.output:col},{labor.code:col},{code},{labor.date:col},\">=\"&N({start})))"},{"key":"remaining","header":"Remaining","type":"qty","width":100,"computed":"=IF(N({qty})>0,MAX(0,N({qty})-N({installed})),\"\")"},{"key":"daysLeft","header":"Crew-Days Left","type":"qty","width":110,"computed":"=IF(AND(ISNUMBER({budDays}),N({crew})>0),{budDays}-N({workerDays})/N({crew}),\"\")"},{"key":"required","header":"Required/Day","type":"count","width":110,"computed":"=IF(OR(NOT(ISNUMBER({daysLeft})),NOT(ISNUMBER({remaining}))),\"\",IF({remaining}=0,0,IF(INT({daysLeft})>0,ROUNDUP({remaining}/INT({daysLeft}),0),\"No full day left\")))"},{"key":"notes","header":"Notes","type":"text","width":260},{"key":"id","header":"ID","type":"id","width":110}]},"payroll":{"sheet":"Payroll","cols":[{"key":"period","header":"Pay Period","type":"date","width":100},{"key":"cost","header":"Direct Cost","type":"money","width":120},{"key":"code","header":"Cost Code","type":"text","width":100,"valid":{"ref":"budget.code"}},{"key":"desc","header":"Description","type":"text","width":200,"computed":"=IF({code}=\"\",\"\",IFERROR(INDEX({budget.item:col},MATCH({code},{budget.code:col},0)),\"\"))"},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"id","header":"ID","type":"id","width":110}]},"notes":{"sheet":"Progress Notes","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"category","header":"Category","type":"text","width":120,"valid":{"list":"noteCategories"}},{"key":"note","header":"Note","type":"text","width":460},{"key":"from","header":"From","type":"text","width":170},{"key":"follow","header":"Follow-up","type":"text","width":90,"valid":{"list":"followStates"}},{"key":"by","header":"By","type":"text","width":110},{"key":"logged","header":"Logged","type":"datetime","width":160},{"key":"id","header":"ID","type":"id","width":110}]},"steps":{"sheet":"Project Steps","seed":"stepDefaults","cols":[{"key":"step","header":"Step","type":"text","width":260},{"key":"status","header":"Status","type":"text","width":110,"valid":{"list":"stepStates"}},{"key":"date","header":"Done On","type":"date","width":100},{"key":"notes","header":"Notes","type":"text","width":380},{"key":"sort","header":"Sort","type":"number","width":60},{"key":"id","header":"ID","type":"id","width":110}]},"days":{"sheet":"Non-Work Days","cols":[{"key":"date","header":"Date","type":"date","width":110},{"key":"notes","header":"Notes","type":"text","width":260},{"key":"id","header":"ID","type":"id","width":110}]}},"settings":{"sheet":"Settings","rows":[{"key":"name","label":"Project Name","type":"text","default":"New Project"},{"key":"job","label":"Job No.","type":"text","default":""},{"key":"company","label":"Company","type":"text","default":"","valid":{"list":"companies"}},{"key":"gc","label":"General Contractor","type":"text","default":""},{"key":"pm","label":"Project Manager","type":"text","default":""},{"key":"address","label":"Address","type":"text","default":""},{"key":"start","label":"Project Start","type":"date","default":""},{"key":"end","label":"Job End","type":"date","default":""},{"key":"contract","label":"Base Contract","type":"money","default":0}]},"summary":{"sheet":"Summary","layout":4,"rows":[{"r":1,"style":"title","cells":{"A":"=IFERROR({settings:Project Name},\"\")"}},{"r":2,"style":"sub","cells":{"A":"=IFERROR({settings:Address},\"\")"}},{"r":4,"style":"head","cells":{"A":"","B":"Estimate","C":"Cost","D":"Balance/ Savings","E":"Notes"}},{"r":5,"style":"bold","fmt":"money","cells":{"A":"OHP","B":"=B13-B11","C":"=C13-C11"}},{"r":6,"fmt":"money","cells":{"A":"Labor","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"Labor\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"Labor\")","D":"=B6-C6"}},{"r":7,"fmt":"money","cells":{"A":"Material","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"Material\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"Material\")","D":"=B7-C7"}},{"r":8,"fmt":"money","cells":{"A":"Equipment","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"Equipment\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"Equipment\")","D":"=B8-C8"}},{"r":9,"fmt":"money","cells":{"A":"General Requirements","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"General\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"General\")","D":"=B9-C9"}},{"r":11,"style":"bold","fmt":"money","cells":{"A":"TOTAL COST","B":"=SUMIFS({budget.estimate:col},{budget.section:col},\"<>Change Orders\")","C":"=SUMIFS({budget.costCalc:col},{budget.section:col},\"<>Change Orders\")","D":"=SUM({budget.balance:col})","E":"Savings / Loss in Buyout and Labor"}},{"r":12,"fmt":"money","cells":{"A":"Change Orders","B":"=SUMIFS({budget.estimate:col},{budget.section:col},\"Change Orders\")","C":"=SUMIFS({budget.costCalc:col},{budget.section:col},\"Change Orders\")"}},{"r":13,"style":"bold","fmt":"money","cells":{"A":"Total Contract Estimate","B":"=N(IFERROR({settings:Base Contract},0))+B12","C":"=SUM({budget.costCalc:col})"}},{"r":14,"style":"bold","fmt":"pct","cells":{"A":"Percent OHP","B":"=IF(B11=0,0,B5/B13)","C":"=IF(C13=0,0,C5/C13)"}},{"r":16,"fmt":"date","cells":{"A":"Project Start","B":"=IFERROR({settings:Project Start},\"\")"}},{"r":17,"fmt":"date","cells":{"A":"Job End","B":"=IFERROR(IF({settings:Job End}=\"\",\"\",{settings:Job End}),\"\")","C":"Blank while the job is running"}},{"r":18,"fmt":"days","cells":{"A":"Project Current Duration","B":"=IF(B16=\"\",\"\",IFERROR(NETWORKDAYS.INTL(B16,IF(B17=\"\",TODAY(),B17),1,{days.date:range}),\"\"))","C":"workdays, excl. weekends and the Non-Work Days tab, to the job end or today"}},{"r":20,"style":"head","cells":{"A":"Labor (Payroll and Labor Log tabs)","B":"Total","C":"What it is"}},{"r":21,"fmt":"money","cells":{"A":"Payroll","B":"=SUM({payroll.cost:col})","C":"The labor cost: direct cost by pay period, from accounting"}},{"r":22,"fmt":"qty","cells":{"A":"Crew log worker-days","B":"=SUM({labor.crew:col})","C":"Workers on site, day by day: tracks time and output, not cost"}},{"r":25,"style":"head","cells":{"A":"Equipment (Equipment tab)","B":"Total"}},{"r":26,"fmt":"money","cells":{"A":"All equipment logged","B":"=SUM({equipment.total:col})"}},{"r":27,"fmt":"count","cells":{"A":"Rentals still on rent","B":"=COUNTIFS({equipment.unit:col},\"Day\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")+COUNTIFS({equipment.unit:col},\"Week\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")+COUNTIFS({equipment.unit:col},\"4 Weeks\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")+COUNTIFS({equipment.unit:col},\"Month\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")","C":"Day, week or month rentals with no off-rent date"}},{"r":29,"style":"head","cells":{"A":"Progress notes (Progress Notes tab)","B":"Count"}},{"r":30,"fmt":"count","cells":{"A":"Open follow-ups","B":"=COUNTIF({notes.follow:col},\"Open\")","C":"Notes marked Follow-up: Open"}},{"r":32,"style":"note","cells":{"A":"This tab is calculated from the other tabs. Enter data in the app or on the data tabs - don't type over these formulas."}}]},"units":["Hour","Day","Week","4 Weeks","Month","Each","Lump Sum"],"rentalUnits":["Day","Week","4 Weeks","Month"],"statuses":["Active","On Hold","Closed"],"master":{"tables":{"projects":{"sheet":"Projects","cols":[{"key":"job","header":"Job No.","type":"text","width":90},{"key":"name","header":"Project","type":"text","width":280},{"key":"company","header":"Company","type":"text","width":200},{"key":"gc","header":"General Contractor","type":"text","width":200},{"key":"pm","header":"Project Manager","type":"text","width":180},{"key":"status","header":"Status","type":"text","width":90,"valid":{"list":"statuses"}},{"key":"stepNext","header":"Next Step","type":"text","width":200,"snap":"steps:next"},{"key":"stepsDone","header":"Steps Done","type":"text","width":90,"snap":"steps:done"},{"key":"link","header":"Sheet","type":"text","width":70,"computed":"=IF({id}=\"\",\"\",HYPERLINK(\"https://docs.google.com/spreadsheets/d/\"&{id}&\"/edit\",\"Open\"))"},{"key":"contract","header":"Contract","type":"money","width":120,"snap":"Total Contract Estimate!B"},{"key":"estCost","header":"Estimated Cost","type":"money","width":120,"snap":"TOTAL COST!B"},{"key":"cost","header":"Cost to Date","type":"money","width":120,"snap":"TOTAL COST!C"},{"key":"ohp","header":"Est. OHP","type":"money","width":120,"snap":"OHP!B"},{"key":"ohpPct","header":"OHP %","type":"pct","width":80,"snap":"Percent OHP!B"},{"key":"laborLeft","header":"Labor Left","type":"money","width":120,"snap":"Labor!D","aliases":["Crew Labor Left"]},{"key":"onRent","header":"On Rent","type":"count","width":80,"snap":"Rentals still on rent!B"},{"key":"openFollow","header":"Open Follow-ups","type":"count","width":110,"snap":"Open follow-ups!B"},{"key":"updated","header":"Numbers As Of","type":"datetime","width":150},{"key":"notes","header":"Notes","type":"text","width":260},{"key":"id","header":"ID","type":"id","width":340}]}}},"noteCategories":["Progress","Client request","Change","Material","Issue","Meeting","Other"],"followStates":["Open","Done"],"stepStates":["Done","Not needed"],"stepDefaults":[{"id":"std-contract","step":"Contract signed"},{"id":"std-sov","step":"SOV"},{"id":"std-insurance","step":"Insurance"},{"id":"std-bond","step":"Bond"},{"id":"std-buyout","step":"Buyout","aliases":["Buyout / shipping pricing"]},{"id":"std-compmap","step":"Comparative map","aliases":["Comparative map complete"]},{"id":"std-submittals","step":"Submittals"},{"id":"std-shopdrawings","step":"Shop drawings"},{"id":"std-material","step":"Material procurement"},{"id":"std-fasteners","step":"Fasteners / caulking procurement"},{"id":"std-construction","step":"Construction"},{"id":"std-cleanup","step":"Cleanup"},{"id":"std-closeout","step":"Closeout"}],"companies":[{"key":"asf","name":"Architectural System Fabricators","short":"ASF","aliases":["Architectural System Fabricators LLC","Architectural Systems Fabricators"]},{"key":"uc","name":"Ultimate Construction","short":"UC","aliases":["Ultimate Construction LLC","Ultimate Construction, LLC"]}],"leadUnits":["Weeks","Days"],"yesNo":["No","Yes"],"yesNoNa":["No","Yes","N/A"]};
+var SCHEMA = {"app":"project-tracker","version":"3.4.0","sections":["General Requirements","Scope","Change Orders"],"types":["Labor","Material","Equipment","General"],"sources":["Manual","Material Log","Equipment Log","Payroll"],"tables":{"budget":{"sheet":"Budget","cols":[{"key":"section","header":"Section","type":"text","width":160,"valid":{"list":"sections"}},{"key":"code","header":"Cost Code","type":"text","width":90},{"key":"item","header":"Item","type":"text","width":290},{"key":"type","header":"Type","type":"text","width":80,"valid":{"list":"types"}},{"key":"estimate","header":"Estimate","type":"money","width":120},{"key":"source","header":"Cost Source","type":"text","width":110,"valid":{"list":"sources"}},{"key":"cost","header":"Manual Cost","type":"money","width":120},{"key":"costCalc","header":"Cost","type":"money","width":120,"computed":"=IF({source}=\"Material Log\",IF({item}=\"\",0,SUMIF({materials.item:col},{item},{materials.total:col})),IF({source}=\"Equipment Log\",IF({item}=\"\",0,SUMIF({equipment.item:col},{item},{equipment.total:col})),IF({source}=\"Payroll\",IF({code}=\"\",0,SUMIF({payroll.code:col},{code},{payroll.cost:col})),N({cost}))))"},{"key":"balance","header":"Balance","type":"money","width":120,"computed":"=N({estimate})-N({costCalc})"},{"key":"notes","header":"Notes","type":"text","width":380},{"key":"sort","header":"Sort","type":"number","width":60},{"key":"id","header":"ID","type":"id","width":110}]},"materials":{"sheet":"Materials","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"desc","header":"Description","type":"text","width":320},{"key":"qty","header":"Quantity","type":"number","width":90},{"key":"uom","header":"UoM","type":"text","width":70},{"key":"rate","header":"Unit Rate","type":"rate","width":110},{"key":"total","header":"Total Cost","type":"money","width":120,"computed":"=N({qty})*N({rate})"},{"key":"item","header":"Budget Item","type":"text","width":270,"valid":{"ref":"budget.item"}},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"id","header":"ID","type":"id","width":110}]},"procure":{"sheet":"Procurement Log","cols":[{"key":"material","header":"Material","type":"text","width":240},{"key":"lead","header":"Lead Time","type":"number","width":85},{"key":"leadUnit","header":"Lead Unit","type":"text","width":85,"valid":{"list":"leadUnits"}},{"key":"quote","header":"Quote Signed","type":"text","width":100,"valid":{"list":"yesNo"}},{"key":"cutlist","header":"Cutlist","type":"text","width":80,"valid":{"list":"yesNoNa"}},{"key":"needed","header":"Needed On Site","type":"date","width":115},{"key":"ordered","header":"Ordered On","type":"date","width":100},{"key":"orderBy","header":"Order By","type":"date","width":100,"computed":"=IF(N({lead})<=0,\"\",IF(N({needed})>0,N({needed})-ROUNDUP(N({lead})*IF(UPPER(LEFT({leadUnit},1))=\"D\",1,7),0),IF(IFERROR(N({settings:Project Start}),0)>0,N({settings:Project Start})-ROUNDUP(N({lead})*IF(UPPER(LEFT({leadUnit},1))=\"D\",1,7),0),\"\")))"},{"key":"daysLeft","header":"Days to Order","type":"dayCount","width":105,"computed":"=IF(OR(N({ordered})>0,NOT(ISNUMBER({orderBy}))),\"\",{orderBy}-TODAY())"},{"key":"arrives","header":"Expected Delivery","type":"date","width":125,"computed":"=IF(AND(N({ordered})>0,N({lead})>0),N({ordered})+ROUNDUP(N({lead})*IF(UPPER(LEFT({leadUnit},1))=\"D\",1,7),0),\"\")"},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"schedId","header":"Schedule ID","type":"text","width":110},{"key":"id","header":"ID","type":"id","width":110}]},"equipment":{"sheet":"Equipment","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"offDate","header":"Off-Rent Date","type":"date","width":110},{"key":"desc","header":"Equipment","type":"text","width":260},{"key":"vendor","header":"Vendor","type":"text","width":160},{"key":"qty","header":"Quantity","type":"number","width":90},{"key":"unit","header":"Unit","type":"text","width":90,"valid":{"list":"units"}},{"key":"rate","header":"Unit Rate","type":"rate","width":110},{"key":"total","header":"Total Cost","type":"money","width":120,"computed":"=N({qty})*N({rate})"},{"key":"item","header":"Budget Item","type":"text","width":220,"valid":{"ref":"budget.item"}},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"id","header":"ID","type":"id","width":110}]},"labor":{"sheet":"Labor Log","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"code","header":"Cost Code","type":"text","width":100,"valid":{"ref":"budget.code"}},{"key":"crew","header":"Workers","type":"number","width":80,"aliases":["# Labor"]},{"key":"output","header":"Output","type":"number","width":90},{"key":"notes","header":"Notes","type":"text","width":320},{"key":"hours","header":"Hours","type":"number","width":70,"legacy":true},{"key":"hrate","header":"Rate/Hr","type":"money","width":90,"legacy":true},{"key":"rate","header":"Rate/Day","type":"money","width":100,"legacy":true},{"key":"total","header":"Total","type":"money","width":110,"legacy":true},{"key":"id","header":"ID","type":"id","width":110}]},"plan":{"sheet":"Production Plan","cols":[{"key":"code","header":"Cost Code","type":"text","width":100,"valid":{"ref":"budget.code"}},{"key":"unit","header":"Unit","type":"text","width":70},{"key":"qty","header":"Total Qty","type":"number","width":100},{"key":"crew","header":"Planned Crew","type":"number","width":100},{"key":"days","header":"Planned Days","type":"number","width":100},{"key":"perDay","header":"Crew Output/Day","type":"number","width":120},{"key":"start","header":"Count From","type":"date","width":100},{"key":"budDays","header":"Budgeted Days","type":"qty","width":110,"computed":"=IF(N({days})>0,N({days}),IF(AND(N({qty})>0,N({perDay})>0),N({qty})/N({perDay}),\"\"))"},{"key":"planOut","header":"Planned Output/Day","type":"qty","width":130,"computed":"=IF(AND(N({qty})>0,N({budDays})>0),N({qty})/N({budDays}),\"\")"},{"key":"workerDays","header":"Worker-Days","type":"qty","width":100,"computed":"=IF({code}=\"\",0,SUMIFS({labor.crew:col},{labor.code:col},{code},{labor.date:col},\">=\"&N({start})))"},{"key":"installed","header":"Installed","type":"qty","width":100,"computed":"=IF({code}=\"\",0,SUMIFS({labor.output:col},{labor.code:col},{code},{labor.date:col},\">=\"&N({start})))"},{"key":"remaining","header":"Remaining","type":"qty","width":100,"computed":"=IF(N({qty})>0,MAX(0,N({qty})-N({installed})),\"\")"},{"key":"daysLeft","header":"Crew-Days Left","type":"qty","width":110,"computed":"=IF(AND(ISNUMBER({budDays}),N({crew})>0),{budDays}-N({workerDays})/N({crew}),\"\")"},{"key":"required","header":"Required/Day","type":"count","width":110,"computed":"=IF(OR(NOT(ISNUMBER({daysLeft})),NOT(ISNUMBER({remaining}))),\"\",IF({remaining}=0,0,IF(INT({daysLeft})>0,ROUNDUP({remaining}/INT({daysLeft}),0),\"No full day left\")))"},{"key":"notes","header":"Notes","type":"text","width":260},{"key":"id","header":"ID","type":"id","width":110}]},"payroll":{"sheet":"Payroll","cols":[{"key":"period","header":"Pay Period","type":"date","width":100},{"key":"cost","header":"Direct Cost","type":"money","width":120},{"key":"code","header":"Cost Code","type":"text","width":100,"valid":{"ref":"budget.code"}},{"key":"desc","header":"Description","type":"text","width":200,"computed":"=IF({code}=\"\",\"\",IFERROR(INDEX({budget.item:col},MATCH({code},{budget.code:col},0)),\"\"))"},{"key":"notes","header":"Notes","type":"text","width":300},{"key":"id","header":"ID","type":"id","width":110}]},"notes":{"sheet":"Progress Notes","cols":[{"key":"date","header":"Date","type":"date","width":100},{"key":"category","header":"Category","type":"text","width":120,"valid":{"list":"noteCategories"}},{"key":"note","header":"Note","type":"text","width":460},{"key":"from","header":"From","type":"text","width":170},{"key":"follow","header":"Follow-up","type":"text","width":90,"valid":{"list":"followStates"}},{"key":"by","header":"By","type":"text","width":110},{"key":"logged","header":"Logged","type":"datetime","width":160},{"key":"id","header":"ID","type":"id","width":110}]},"steps":{"sheet":"Project Steps","seed":"stepDefaults","cols":[{"key":"step","header":"Step","type":"text","width":260},{"key":"status","header":"Status","type":"text","width":110,"valid":{"list":"stepStates"}},{"key":"date","header":"Done On","type":"date","width":100},{"key":"notes","header":"Notes","type":"text","width":380},{"key":"sort","header":"Sort","type":"number","width":60},{"key":"id","header":"ID","type":"id","width":110}]},"days":{"sheet":"Non-Work Days","cols":[{"key":"date","header":"Date","type":"date","width":110},{"key":"notes","header":"Notes","type":"text","width":260},{"key":"id","header":"ID","type":"id","width":110}]}},"settings":{"sheet":"Settings","rows":[{"key":"name","label":"Project Name","type":"text","default":"New Project"},{"key":"job","label":"Job No.","type":"text","default":""},{"key":"company","label":"Company","type":"text","default":"","valid":{"list":"companies"}},{"key":"gc","label":"General Contractor","type":"text","default":""},{"key":"pm","label":"Project Manager","type":"text","default":""},{"key":"address","label":"Address","type":"text","default":""},{"key":"start","label":"Project Start","type":"date","default":""},{"key":"end","label":"Job End","type":"date","default":""},{"key":"contract","label":"Base Contract","type":"money","default":0}]},"summary":{"sheet":"Summary","layout":4,"rows":[{"r":1,"style":"title","cells":{"A":"=IFERROR({settings:Project Name},\"\")"}},{"r":2,"style":"sub","cells":{"A":"=IFERROR({settings:Address},\"\")"}},{"r":4,"style":"head","cells":{"A":"","B":"Estimate","C":"Cost","D":"Balance/ Savings","E":"Notes"}},{"r":5,"style":"bold","fmt":"money","cells":{"A":"OHP","B":"=B13-B11","C":"=C13-C11"}},{"r":6,"fmt":"money","cells":{"A":"Labor","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"Labor\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"Labor\")","D":"=B6-C6"}},{"r":7,"fmt":"money","cells":{"A":"Material","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"Material\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"Material\")","D":"=B7-C7"}},{"r":8,"fmt":"money","cells":{"A":"Equipment","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"Equipment\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"Equipment\")","D":"=B8-C8"}},{"r":9,"fmt":"money","cells":{"A":"General Requirements","B":"=SUMIFS({budget.estimate:col},{budget.type:col},\"General\")","C":"=SUMIFS({budget.costCalc:col},{budget.type:col},\"General\")","D":"=B9-C9"}},{"r":11,"style":"bold","fmt":"money","cells":{"A":"TOTAL COST","B":"=SUMIFS({budget.estimate:col},{budget.section:col},\"<>Change Orders\")","C":"=SUMIFS({budget.costCalc:col},{budget.section:col},\"<>Change Orders\")","D":"=SUM({budget.balance:col})","E":"Savings / Loss in Buyout and Labor"}},{"r":12,"fmt":"money","cells":{"A":"Change Orders","B":"=SUMIFS({budget.estimate:col},{budget.section:col},\"Change Orders\")","C":"=SUMIFS({budget.costCalc:col},{budget.section:col},\"Change Orders\")"}},{"r":13,"style":"bold","fmt":"money","cells":{"A":"Total Contract Estimate","B":"=N(IFERROR({settings:Base Contract},0))+B12","C":"=SUM({budget.costCalc:col})"}},{"r":14,"style":"bold","fmt":"pct","cells":{"A":"Percent OHP","B":"=IF(B11=0,0,B5/B13)","C":"=IF(C13=0,0,C5/C13)"}},{"r":16,"fmt":"date","cells":{"A":"Project Start","B":"=IFERROR({settings:Project Start},\"\")"}},{"r":17,"fmt":"date","cells":{"A":"Job End","B":"=IFERROR(IF({settings:Job End}=\"\",\"\",{settings:Job End}),\"\")","C":"Blank while the job is running"}},{"r":18,"fmt":"days","cells":{"A":"Project Current Duration","B":"=IF(B16=\"\",\"\",IFERROR(NETWORKDAYS.INTL(B16,IF(B17=\"\",TODAY(),B17),1,{days.date:range}),\"\"))","C":"workdays, excl. weekends and the Non-Work Days tab, to the job end or today"}},{"r":20,"style":"head","cells":{"A":"Labor (Payroll and Labor Log tabs)","B":"Total","C":"What it is"}},{"r":21,"fmt":"money","cells":{"A":"Payroll","B":"=SUM({payroll.cost:col})","C":"The labor cost: direct cost by pay period, from accounting"}},{"r":22,"fmt":"qty","cells":{"A":"Crew log worker-days","B":"=SUM({labor.crew:col})","C":"Workers on site, day by day: tracks time and output, not cost"}},{"r":25,"style":"head","cells":{"A":"Equipment (Equipment tab)","B":"Total"}},{"r":26,"fmt":"money","cells":{"A":"All equipment logged","B":"=SUM({equipment.total:col})"}},{"r":27,"fmt":"count","cells":{"A":"Rentals still on rent","B":"=COUNTIFS({equipment.unit:col},\"Day\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")+COUNTIFS({equipment.unit:col},\"Week\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")+COUNTIFS({equipment.unit:col},\"4 Weeks\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")+COUNTIFS({equipment.unit:col},\"Month\",{equipment.offDate:col},\"\",{equipment.date:col},\"<>\")","C":"Day, week or month rentals with no off-rent date"}},{"r":29,"style":"head","cells":{"A":"Progress notes (Progress Notes tab)","B":"Count"}},{"r":30,"fmt":"count","cells":{"A":"Open follow-ups","B":"=COUNTIF({notes.follow:col},\"Open\")","C":"Notes marked Follow-up: Open"}},{"r":32,"style":"note","cells":{"A":"This tab is calculated from the other tabs. Enter data in the app or on the data tabs - don't type over these formulas."}}]},"units":["Hour","Day","Week","4 Weeks","Month","Each","Lump Sum"],"rentalUnits":["Day","Week","4 Weeks","Month"],"statuses":["Active","On Hold","Closed"],"master":{"tables":{"projects":{"sheet":"Projects","cols":[{"key":"job","header":"Job No.","type":"text","width":90},{"key":"name","header":"Project","type":"text","width":280},{"key":"company","header":"Company","type":"text","width":200},{"key":"gc","header":"General Contractor","type":"text","width":200},{"key":"pm","header":"Project Manager","type":"text","width":180},{"key":"status","header":"Status","type":"text","width":90,"valid":{"list":"statuses"}},{"key":"stepNext","header":"Next Step","type":"text","width":200,"snap":"steps:next"},{"key":"stepsDone","header":"Steps Done","type":"text","width":90,"snap":"steps:done"},{"key":"link","header":"Sheet","type":"text","width":70,"computed":"=IF({id}=\"\",\"\",HYPERLINK(\"https://docs.google.com/spreadsheets/d/\"&{id}&\"/edit\",\"Open\"))"},{"key":"contract","header":"Contract","type":"money","width":120,"snap":"Total Contract Estimate!B"},{"key":"estCost","header":"Estimated Cost","type":"money","width":120,"snap":"TOTAL COST!B"},{"key":"cost","header":"Cost to Date","type":"money","width":120,"snap":"TOTAL COST!C"},{"key":"ohp","header":"Est. OHP","type":"money","width":120,"snap":"OHP!B"},{"key":"ohpPct","header":"OHP %","type":"pct","width":80,"snap":"Percent OHP!B"},{"key":"laborLeft","header":"Labor Left","type":"money","width":120,"snap":"Labor!D","aliases":["Crew Labor Left"]},{"key":"onRent","header":"On Rent","type":"count","width":80,"snap":"Rentals still on rent!B"},{"key":"openFollow","header":"Open Follow-ups","type":"count","width":110,"snap":"Open follow-ups!B"},{"key":"updated","header":"Numbers As Of","type":"datetime","width":150},{"key":"notes","header":"Notes","type":"text","width":260},{"key":"id","header":"ID","type":"id","width":340},{"key":"stepsData","header":"Steps Data","type":"text","width":120,"snap":"steps:data","clip":true}]}}},"noteCategories":["Progress","Client request","Change","Material","Issue","Meeting","Other"],"followStates":["Open","Done"],"stepStates":["Done","Not needed"],"stepDefaults":[{"id":"std-contract","step":"Contract signed"},{"id":"std-sov","step":"SOV"},{"id":"std-insurance","step":"Insurance"},{"id":"std-bond","step":"Bond"},{"id":"std-buyout","step":"Buyout","aliases":["Buyout / shipping pricing"]},{"id":"std-compmap","step":"Comparative map","aliases":["Comparative map complete"]},{"id":"std-submittals","step":"Submittals"},{"id":"std-shopdrawings","step":"Shop drawings"},{"id":"std-material","step":"Material procurement"},{"id":"std-fasteners","step":"Fasteners / caulking procurement"},{"id":"std-construction","step":"Construction"},{"id":"std-cleanup","step":"Cleanup"},{"id":"std-closeout","step":"Closeout"}],"companies":[{"key":"asf","name":"Architectural System Fabricators","short":"ASF","aliases":["Architectural System Fabricators LLC","Architectural Systems Fabricators"]},{"key":"uc","name":"Ultimate Construction","short":"UC","aliases":["Ultimate Construction LLC","Ultimate Construction, LLC"]}],"leadUnits":["Weeks","Days"],"yesNo":["No","Yes"],"yesNoNa":["No","Yes","N/A"]};
 var SEED = null;
 
 var PREVIEW = CONFIG.mode === 'preview';
@@ -1452,9 +1522,9 @@ var state = {
   sched: { info: null, at: 0, busy: false, err: '' },   // Settings > Job Schedule: the script's last full read of the schedule
   sync: { state: PREVIEW ? 'preview' : 'idle', msg: '' },
   ui: Object.assign({ tab: 'overview', laborView: 'crew', matFilter: '', matSearch: '', eqFilter: '', eqSearch: '', pSearch: '', noteFilter: '', noteSearch: '', chartTable: false,
-    project: '', lastProject: '', showClosed: false }, store.get(KEYS.ui) || {}, { coFilter: null, pmFilter: null, crewCode: '' })
+    project: '', lastProject: '', showClosed: false, pView: 'cards' }, store.get(KEYS.ui) || {}, { coFilter: null, pmFilter: null, crewCode: '' })
 };
-function saveUi() { store.set(KEYS.ui, { tab: state.ui.tab, laborView: state.ui.laborView, project: state.ui.project, lastProject: state.ui.lastProject }); }
+function saveUi() { store.set(KEYS.ui, { tab: state.ui.tab, laborView: state.ui.laborView, project: state.ui.project, lastProject: state.ui.lastProject, pView: state.ui.pView }); }
 function bump() { version++; }
 function isMaster() { return PREVIEW || state.server.mode === 'master'; }
 function fullAccess() { return PREVIEW || state.server.access !== 'project'; }
@@ -1463,7 +1533,7 @@ function findProject(id) { for (var i = 0; i < state.projects.length; i++) if (s
 function pendingFor(pid) { return state.outbox.filter(function (o) { return (o.project || SINGLE) === pid; }); }
 function projectLabel(e) { return e ? (e.job ? e.job + ' ' : '') + (e.name || 'Untitled project') : ''; }
 var SNAP_KEYS = ['contract', 'estCost', 'cost', 'ohp', 'ohpPct', 'laborLeft', 'onRent', 'openFollow'];
-var SNAP_TEXT = ['stepNext', 'stepsDone'];   // the project steps, as the Projects tab has them
+var SNAP_TEXT = ['stepNext', 'stepsDone', 'stepsData'];   // the project steps, as the Projects tab has them (Steps Data: every step, 3.4)
 function normEntry(e) {
   var snap = {};
   SNAP_KEYS.forEach(function (k) { var v = e.snap && e.snap[k]; snap[k] = typeof v === 'number' && isFinite(v) ? v : null; });
@@ -1699,7 +1769,7 @@ function flush() {
     batch.forEach(function (o) { ids[o.opId] = true; });
     return call('apply', Object.assign({ ops: ops }, pp(pid))).then(function (res) {
       state.outbox = state.outbox.filter(function (o) { return !ids[o.opId]; });
-      if (res.project) upsertProject(res.project);
+      if (res.project) { upsertProject(res.project); if (atList()) softRender(); }
       var rejected = [], missingRow = false;
       (res.results || []).forEach(function (r) {
         if (r && r.ok) return;
@@ -2092,10 +2162,15 @@ function viewProjects() {
     list.forEach(function (e) { if (!q || (keyOf(e.name) + ' ' + keyOf(e.job) + ' ' + keyOf(e.gc) + ' ' + keyOf(e.pm)).indexOf(q) >= 0) groups[e.status].push(e); });
     var refresh = sheet ? '<button type="button" class="btn ghost" data-action="refresh-all"' + (state.refreshing ? ' disabled' : '') + '>' +
       (state.refreshing ? 'Refreshing ' + state.refreshing.done + ' of ' + state.refreshing.total : 'Refresh numbers') + '</button>' : '';
-    h += '<div class="toolbar ptools"><div class="grow">' + (all.length > 5 || q ? '<input class="search" id="pSearch" type="search" placeholder="Search by name, job number, GC or PM" value="' + esc(state.ui.pSearch) + '" aria-label="Search projects">' : '') +
+    var steps = pView() === 'steps';
+    var seg = '<div class="seg" role="group" aria-label="Show the projects as">' +
+      '<button type="button" data-action="p-view" data-view="cards" aria-pressed="' + !steps + '">Cards</button>' +
+      '<button type="button" data-action="p-view" data-view="steps" aria-pressed="' + steps + '">Steps</button></div>';
+    h += '<div class="toolbar ptools"><div class="grow">' + seg + (all.length > 5 || q ? '<input class="search" id="pSearch" type="search" placeholder="Search by name, job number, GC or PM" value="' + esc(state.ui.pSearch) + '" aria-label="Search projects">' : '') +
       '</div><div class="btnrow">' + refresh + addBtn + newBtn + '</div></div>';
     var shown = 0;
-    STATUS.forEach(function (st) {
+    if (steps) { h += stepsTable(groups, q); shown = -1; }
+    else STATUS.forEach(function (st) {
       var g = groups[st];
       if (!g.length) return;
       shown += g.length;
@@ -2108,6 +2183,168 @@ function viewProjects() {
   }
   h += sheet ? schedCard() + sheetCard() : previewCard();
   return h + '</div>';
+}
+/* ----- the Steps table on the Projects screen (3.4): every job's steps, one column per default step ----- */
+function pView() { return state.ui.pView === 'steps' ? 'steps' : 'cards'; }
+var stepsMemo = {};
+/** A job's steps for the table: this device's copy when it holds changes the Projects sheet hasn't (or is newer), else
+ *  the Projects sheet's Steps Data with this device's unsaved changes on top. null: not read since the 3.4 script. */
+function jobSteps(e) {
+  var rows, key = '';
+  if (PREVIEW) rows = pv.data(e.id).steps;
+  else {
+    var c = readCache(e.id), snapAt = Date.parse(e.updated || '') || 0, pend = pendingFor(e.id);
+    var pk = pend.map(function (o) { return o.opId; }).join(',');
+    if (c && (pend.length || (c.at || 0) > snapAt)) {
+      key = 'c' + c.at + ':' + pk;
+      if (stepsMemo[e.id] && stepsMemo[e.id].k === key) return stepsMemo[e.id].v;
+      rows = normData(c.data).steps;
+    } else {
+      var raw = e.snap.stepsData;
+      if (!raw) return null;
+      key = 's' + e.updated + ':' + raw.length + ':' + pk;
+      if (stepsMemo[e.id] && stepsMemo[e.id].k === key) return stepsMemo[e.id].v;
+      var list;
+      try { list = JSON.parse(raw); } catch (err) { return null; }
+      var d = emptyData();
+      d.steps = (Array.isArray(list) ? list : []).map(function (o) {
+        var r = normRecord('steps', { id: o.id || '', step: o.step || '', status: o.status || '', date: o.date || '', notes: o.notes || '', sort: o.sort === undefined ? '' : o.sort });
+        if (!o.id) r.noId = true;   // typed into the sheet: it gets its ID when the app next loads the job
+        return r;
+      });
+      pend.forEach(function (op) { if (op.table === 'steps') applyOp(d, op); });
+      rows = d.steps;
+    }
+  }
+  var S = stepsOf({ steps: rows }), by = {}, own = [];
+  S.list.forEach(function (x) { if (x.std) { if (!by[x.std.id]) by[x.std.id] = x; } else if (x.name) own.push(x); });
+  var v = { S: S, by: by, own: own };
+  if (key) stepsMemo[e.id] = { k: key, v: v };
+  return v;
+}
+/** Waiting to save, by step ID. */
+function stepsWaiting(pid) {
+  var w = {};
+  if (!PREVIEW) pendingFor(pid).forEach(function (o) { if (o.table === 'steps') w[o.op === 'add' ? o.row.id : o.id] = true; });
+  return w;
+}
+function stepsTable(groups, q) {
+  var cols = SCHEMA.stepDefaults || [], n = cols.length + 2;
+  if (!PREVIEW && scriptOlder('3.4.0')) {
+    return '<section class="card"><div class="cnote" style="margin:0"><div><b>The steps table needs the new script.</b> Paste the new Code.gs into Apps Script and deploy a new ' +
+      'version (see the note at the top of the page). Until then, each job\'s steps are on its own <b>Steps</b> page.</div></div></section>';
+  }
+  var head = '<thead><tr><th scope="col" class="sx-proj">Project</th>' + cols.map(function (c) { return '<th scope="col" class="sx-h"><span>' + esc(c.step) + '</span></th>'; }).join('') +
+    '<th scope="col" class="sx-h sx-own"><span>Job\'s own steps</span></th></tr></thead>';
+  var body = '', shown = 0;
+  STATUS.forEach(function (st) {
+    var g = groups[st];
+    if (!g.length) return;
+    shown += g.length;
+    var closed = st === 'Closed', open = !closed || state.ui.showClosed || !!q;
+    var label = '<span class="sx-gl">' + esc(statusLabel(st)) + ' <span class="n">' + g.length + '</span></span>';
+    body += '<tbody><tr class="sx-g"><th colspan="' + n + '" scope="rowgroup">' + (closed && !q ?
+      '<button type="button" class="sx-fold" data-action="sx-closed" aria-expanded="' + open + '">' + label + '<span class="sx-tg">' + (open ? 'Hide' : 'Show') + '</span></button>' : label) +
+      '</th></tr>' + (open ? g.map(function (e) { return stepsRow(e, cols); }).join('') : '') + '</tbody>';
+  });
+  if (!shown) return '<p class="empty">No projects match "' + esc(state.ui.pSearch) + '".</p>';
+  return '<section class="card sx-card"><div class="sx-wrap" role="region" aria-label="Every project\'s steps" tabindex="0"><table class="sx" id="stepsTable">' + head + body + '</table></div>' +
+    '<p class="sx-foot">Tap a box to check or uncheck a step: the app asks first. For a step\'s date, notes or order, open the job (tap its name). ' +
+    (PREVIEW ? '' : 'Each job\'s steps are as of its last refresh; <b>Refresh numbers</b> reads every open job again.') + '</p></section>';
+}
+function stepsRow(e, cols) {
+  var J = jobSteps(e), S = J && J.S, co = companyOf(e.company), wait = stepsWaiting(e.id);
+  var lead = '<th scope="row" class="sx-proj' + (e.status === 'Closed' ? ' closed' : '') + '"' + (co ? ' data-co="' + co.key + '"' : '') + '>' +
+    '<button type="button" class="sx-name" data-action="open-project" data-id="' + esc(e.id) + '" data-tab="steps">' +
+    '<span class="j">' + esc(e.job || 'No job number') + '</span><span class="nm">' + esc(e.name || 'Untitled project') + '</span>' +
+    (S && S.total ? '<span class="dn">' + S.done + ' of ' + S.total + ' done</span>' : '') + '</button></th>';
+  var msg = function (t) { return '<tr>' + lead + '<td class="sx-msg" colspan="' + (cols.length + 1) + '"><span>' + t + '</span></td></tr>'; };
+  if (!J) return msg(e.status === 'Closed' ? 'Not read yet: open the job once to show its steps here.' : 'Not read yet: tap <b>Refresh numbers</b>, or open the job.');
+  if (!S.list.length) return msg('No steps on this job yet. Open it to add them.');
+  return '<tr>' + lead + cols.map(function (c) { return stepCell(e, J.by[c.id], c.step, S.next, wait); }).join('') + ownCell(e, J) + '</tr>';
+}
+function stepCell(e, x, name, next, wait) {
+  if (!x) return '<td class="sx-c sx-none"><span class="sx-dash" title="Not on this job">\u2014</span></td>';
+  var st = x.state, w = !!wait[x.r.id], nx = x === next;
+  var cls = st === 'done' ? 'is-done' : st === 'na' ? 'is-na' : nx ? 'is-next' : 'is-todo';
+  var what = st === 'done' ? 'done' + (x.r.date ? ' ' + fmtDate(x.r.date) : '') : st === 'na' ? 'not needed' : nx ? 'the next step, to do' : 'to do';
+  var inner = st === 'done' ? '<span class="sx-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="sx-d">' +
+      (x.r.date ? esc(fmtShort(x.r.date)) : 'No date') + '</span>' :
+    st === 'na' ? '<span class="sx-na">N/A</span>' : '<span class="sx-box"></span>' + (nx ? '<span class="sx-d nx">Next</span>' : '');
+  if (w) inner += '<span class="sx-w" aria-hidden="true"></span>';
+  if (x.r.noId) return '<td class="sx-c ' + cls + '"><span class="sx-btn is-off" title="Open the job once to check this step here">' + inner + '</span></td>';
+  return '<td class="sx-c ' + cls + (w ? ' is-wait' : '') + '"><button type="button" class="sx-btn" data-action="sx-step" data-pid="' + esc(e.id) + '" data-id="' + esc(x.r.id) + '"' +
+    ' aria-label="' + esc(name + ', ' + projectLabel(e) + ': ' + what + (w ? ', waiting to save' : '')) + '"' + (w ? ' title="Waiting to save"' : '') + '>' + inner + '</button></td>';
+}
+function ownCell(e, J) {
+  if (!J.own.length) return '<td class="sx-c sx-own sx-none"><span class="sx-dash" title="No steps of its own">\u2014</span></td>';
+  var need = J.own.filter(function (x) { return x.state !== 'na'; }), done = need.filter(function (x) { return x.state === 'done'; }).length;
+  return '<td class="sx-c sx-own' + (need.length && done === need.length ? ' is-done' : '') + '"><button type="button" class="sx-btn" data-action="sx-own" data-pid="' + esc(e.id) + '"' +
+    ' aria-label="' + esc(projectLabel(e) + ': ' + J.own.length + ' ' + plural(J.own.length, 'step') + ' of its own, ' + done + ' done') + '">' +
+    '<span class="sx-frac">' + (need.length ? done + ' of ' + need.length : 'N/A') + '</span><span class="sx-d">' + J.own.length + ' ' + plural(J.own.length, 'step') + '</span></button></td>';
+}
+/** A change to another job than the open one: queued for that job's sheet, and kept in its copy on this device. */
+function commitTo(pid, ops, msg) {
+  if (pid === state.pid && state.data) { commit(ops, msg); return; }
+  if (PREVIEW) {
+    var d = pv.data(pid);
+    ops.forEach(function (op) { applyOp(d, op); });
+    pv.save(pid, d);
+  } else {
+    ops.forEach(function (op) { state.outbox.push(Object.assign({ opId: newOpId(), project: pid }, clone(op))); });
+    var c = readCache(pid);
+    if (c) {
+      var cd = normData(c.data);
+      ops.forEach(function (op) { applyOp(cd, op); });
+      store.set(KEYS.cache + pid, Object.assign({}, c, { data: cd, at: Date.now() }));
+    }
+    saveOutbox();
+    flushSoon();
+  }
+  bump();
+  render();
+  if (msg) toast(msg, 4200);
+}
+/** Tap a box: check it (with the day it was done) or uncheck it, but only after saying yes. */
+function confirmStep(pid, id) {
+  var e = findProject(pid), J = e && jobSteps(e), x = J && J.S.list.filter(function (y) { return y.r.id === id; })[0];
+  if (!x) { toast('That step is gone. It may have been changed on another device: tap Refresh numbers.', 5200); return; }
+  var done = x.state === 'done', nm = x.name || 'This step', job = projectLabel(e);
+  var body = '<div class="sx-ask full"><div><span class="k">Step</span><b>' + esc(nm) + '</b></div><div><span class="k">Project</span><b>' + esc(job) + '</b></div></div>';
+  if (done) {
+    body += '<p class="form-note full">' + (x.r.date ? 'Checked as done on ' + esc(fmtDate(x.r.date)) + '.' : 'Checked as done, with no date.') +
+      ' Unchecking it puts it back to do and clears that date.</p>';
+  } else {
+    if (x.state === 'na') body += '<p class="form-note warn full">This job has it as <b>Not needed</b>. Checking it marks it done instead.</p>';
+    body += fieldHtml({ name: 'date', label: 'Done on', type: 'date', value: today(), help: 'Today, unless it was done on another day.' });
+  }
+  if (x.r.notes) body += '<div class="field full"><span class="label">Notes</span><div class="sx-note">' + esc(x.r.notes) + '</div></div>';
+  openModal({
+    title: done ? 'Uncheck this step?' : 'Check this step?', submit: done ? 'Yes, uncheck it' : 'Yes, check it', body: body,
+    onMount: function (f) {   // a quick second tap on the box mustn't land on the button that opens under the finger
+      var b = $('button[type="submit"]', f);
+      b.disabled = true;
+      setTimeout(function () { b.disabled = false; }, 450);
+    },
+    onSubmit: function (f) {
+      var v = formValues(f), date = done ? '' : (v.date || today());
+      if (!done && v._errors && v._errors.length) return v._errors[0];
+      commitTo(pid, [upd('steps', id, done ? { status: '', date: '' } : { status: 'Done', date: date })],
+        done ? nm + ' unchecked: ' + job : nm + ' checked: ' + job + (date !== today() ? ' (' + fmtShort(date) + ')' : ''));
+      setTimeout(function () { var b = $('[data-action="sx-step"][data-pid="' + pid + '"][data-id="' + id + '"]'); if (b) b.focus(); }, 0);
+    }
+  });
+}
+/** The job's own steps, to look at. They're checked on the job's Steps page. */
+function showOwnSteps(pid) {
+  var e = findProject(pid), J = e && jobSteps(e);
+  if (!J) return;
+  var body = '<div class="sx-ask full"><div><span class="k">Project</span><b>' + esc(projectLabel(e)) + '</b></div></div><ul class="sx-ownlist full">' + J.own.map(function (x) {
+    var st = x.state === 'done' ? 'Done' + (x.r.date ? ' ' + fmtDate(x.r.date) : '') : x.state === 'na' ? 'Not needed' : x === J.S.next ? 'Next' : 'To do';
+    return '<li class="' + (x.state === 'done' ? 'is-done' : x.state === 'na' ? 'is-na' : '') + '"><span class="t">' + esc(x.name) + '</span><span class="s">' + esc(st) + '</span>' +
+      (x.r.notes ? '<span class="n">' + esc(x.r.notes) + '</span>' : '') + '</li>';
+  }).join('') + '</ul><p class="form-note full">Steps a job has of its own are checked on its <b>Steps</b> page.</p>';
+  openModal({ title: 'This job\'s own steps', submit: 'Open its Steps page', body: body, onSubmit: function () { setTimeout(function () { openProject(pid, 'steps'); }, 0); } });
 }
 function portfolioCard(list, scope) {
   var open = list.filter(function (e) { return e.status !== 'Closed'; });
@@ -4915,7 +5152,11 @@ document.addEventListener('click', function (e) {
   var a = el.dataset.action;
   if (a === 'tab') { e.preventDefault(); go(el.dataset.tab); }
   else if (a === 'projects') showProjects();
-  else if (a === 'open-project') openProject(el.dataset.id);
+  else if (a === 'open-project') openProject(el.dataset.id, el.dataset.tab || undefined);
+  else if (a === 'p-view') { state.ui.pView = el.dataset.view === 'steps' ? 'steps' : 'cards'; saveUi(); render(); }
+  else if (a === 'sx-step') confirmStep(el.dataset.pid, el.dataset.id);
+  else if (a === 'sx-own') showOwnSteps(el.dataset.pid);
+  else if (a === 'sx-closed') { state.ui.showClosed = !state.ui.showClosed; render(); }
   else if (a === 'new-project') formNewProject();
   else if (a === 'add-sheet') formAddSheet();
   else if (a === 'enable-projects') enableProjects(el);
