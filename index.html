@@ -162,7 +162,7 @@ a.btn { text-decoration: none; }
 .tabs button[aria-current="page"] { color: var(--sign-ink); border-bottom-color: var(--sign-accent); }
 .tabbar { display: none; }
 
-/* ---------- left pane: the job's pages on wide screens ---------- */
+/* ---------- left pane on wide screens: the homepage's pages, or the open job's ---------- */
 .side { display: none; }
 .side-head { padding: 0 6px 14px; margin-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .side-all { display: inline-flex; align-items: center; gap: 3px; margin: 0 0 12px -6px; padding: 5px 10px 5px 4px; border: 0; border-radius: 7px;
@@ -184,8 +184,10 @@ a.btn { text-decoration: none; }
 .side .si[aria-current="page"] .cnt { color: var(--brand-text); }
 .side .si[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 4px; border-radius: 0 3px 3px 0; background: var(--brand); }
 .side-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); }
+@media (min-width: 1360px) { :root { --side-w: 236px; --pad: 24px; } }
+@media (min-width: 1700px) { :root { --pad: 28px; } }
+@media (min-width: 1200px) and (max-width: 1359px) { :root { --side-w: 200px; --pad: 16px; } }
 @media (min-width: 1200px) {
-  :root { --side-w: 236px; }
   body.has-side { padding-left: var(--side-w); }
   body.has-side .side { display: flex; flex-direction: column; position: fixed; z-index: 35; top: 0; bottom: 0; left: 0; width: var(--side-w);
     padding: 20px 12px 14px; background: var(--surface); border-right: 1px solid var(--rule); overflow-y: auto; }
@@ -712,28 +714,30 @@ details summary { cursor: pointer; font-weight: 700; }
 .bring .bring-on b { font-weight: 700; }
 .bring-meta { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; display: grid; gap: 2px; }
 .bring-meta .n { color: var(--ink-3); }
-/* ---------- Steps table on the Projects screen (3.4) ---------- */
-.ptools .grow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.ptools .grow .search { flex: 1 1 220px; width: auto; }
-.ptools .seg { flex: none; }
+/* ---------- the Overview's table: every job's steps ---------- */
 .sx-card { padding: 0; overflow: hidden; }
 .sx-wrap { overflow: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
 .sx-wrap:focus-visible { outline: 2px solid var(--brand-text); outline-offset: -2px; }
-.sx { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 13.5px; }
+/* the job names and the job's own steps have set widths; the steps share the rest, and never less than --c each */
+.sx { --p: 200px; --c: 62px; --o: 68px; border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%;
+  min-width: calc(var(--p) + var(--n, 13) * var(--c) + var(--o)); font-size: 13.5px; }
 .sx th, .sx td { padding: 0; border-bottom: 1px solid var(--rule); background: var(--surface); font-weight: inherit; }
+.sx tbody:last-child tr:last-child > * { border-bottom: 0; }
 .sx thead th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; border-bottom: 1px solid var(--ink-3); }
-.sx-h { width: 62px; min-width: 62px; max-width: 62px; }
-.sx-h.sx-own { width: 68px; min-width: 68px; max-width: 68px; }
+.sx-h.sx-own { width: var(--o); }
+.sx-h.sx-own span { padding-inline: 8px; }
 .sx-h span { display: block; padding: 12px 2px 10px; font-size: 12px; font-weight: 700; font-stretch: 75%; line-height: 1.2; color: var(--ink-2); text-align: center; overflow-wrap: normal; }
-.sx-proj { position: sticky; left: 0; z-index: 1; width: 200px; min-width: 200px; max-width: 200px; text-align: left; border-right: 1px solid var(--rule); }
+@media (hover: hover) { .sx tbody tr:not(.sx-g):hover > * { background: var(--surface-2); } }   /* one long row at a time */
+.sx-proj { position: sticky; left: 0; z-index: 1; width: var(--p); text-align: left; border-right: 1px solid var(--rule); }
 .sx thead .sx-proj { z-index: 3; padding: 12px 14px 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .sx-proj[data-co] { box-shadow: inset 4px 0 0 var(--co); }
 .sx-proj[data-co="uc"] { --co: var(--co-uc); }
 .sx-proj[data-co="asf"] { --co: var(--co-asf); }
-.sx-name { display: grid; gap: 1px; width: 100%; min-height: 58px; padding: 9px 14px; border: 0; border-radius: 0; background: transparent; text-align: left; color: var(--ink); }
+.sx-name { display: grid; align-content: center; gap: 2px; width: 100%; min-height: 54px; padding: 7px 14px; border: 0; border-radius: 0; background: transparent; text-align: left; color: var(--ink); }
+.sx-name .tp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; }
 .sx-name .j { font-stretch: 78%; font-weight: 700; font-size: 12.5px; color: var(--ink-2); letter-spacing: .03em; }
 .sx-name .nm { font-weight: 700; font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; }
-.sx-name .dn { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.sx-name .dn { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sx-proj.closed .nm { color: var(--ink-2); }
 @media (hover: hover) { .sx-name:hover .nm { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); } }
 .sx-c { text-align: center; vertical-align: middle; }
@@ -748,7 +752,7 @@ details summary { cursor: pointer; font-weight: 700; }
 .sx-d { font-size: 11.5px; line-height: 1.1; white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .sx-d.nx { color: var(--brand-text); font-weight: 700; }
 .sx-na { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--ink-3); }
-.is-na .sx-btn { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--surface-2) 5px 9px); }
+.sx .is-na { background: repeating-linear-gradient(135deg, var(--surface) 0 5px, var(--surface-2) 5px 9px); }
 .sx-dash { color: var(--ink-3); }
 .sx-w { position: absolute; top: 7px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .sx-own .sx-frac { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -775,12 +779,88 @@ details summary { cursor: pointer; font-weight: 700; }
 .sx-ownlist .is-na .t { color: var(--ink-3); text-decoration: line-through; }
 .sx-ownlist .n { grid-column: 1 / -1; color: var(--ink-3); font-size: 13px; }
 @media (max-width: 700px) {
-  .sx-proj { width: 150px; min-width: 150px; max-width: 150px; }
+  .sx { --p: 150px; }
   .sx-msg span { left: 150px; }
   .sx-h span { padding: 10px 2px 8px; font-size: 11.5px; }
-  .sx-name { padding: 8px 10px; }
+  .sx-name { padding: 7px 10px; }
   .sx-name .nm { font-size: 13.5px; }
-  .sx-wrap { max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+}
+@media (max-width: 760px) {   /* the whole table between the top of the screen and the tab bar */
+  .sx-wrap { max-height: calc(100vh - var(--tabbar-h) - 90px); max-height: calc(100dvh - var(--tabbar-h) - 90px); }
+}
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .sx { --p: 176px; --c: 60px; --o: 60px; }
+  .sx-msg span { left: 176px; }
+  .sx-h span { padding-inline: 1px; font-size: 11.5px; }
+}
+/* on a computer the table fits across: the page itself scrolls, and the step names stay at the top of the window */
+@media (min-width: 1270px) {
+  .sx-card { overflow: clip; }
+  .sx-wrap { overflow: visible; max-height: none; }
+}
+@media (min-width: 1360px) { .sx { --c: 60px; --o: 64px; } }
+@media (min-width: 1500px) { .sx { --p: 230px; --o: 76px; } }
+@media (min-width: 1700px) {
+  .sx { --p: 270px; --o: 86px; }
+  .sx-h span { font-size: 12.5px; font-stretch: 85%; }
+}
+@media (min-width: 1900px) {
+  .sx { --p: 310px; --o: 96px; }
+  .sx-h span { font-size: 13px; font-stretch: 90%; }
+  .sx-name .nm { font-size: 15px; }
+  .sx-d { font-size: 12px; }
+}
+@media (min-width: 2300px) { .sx { --p: 380px; --o: 120px; } }
+/* ---------- the homepage: Overview (every job's steps), Projects (the cards), Settings (the links) ---------- */
+.hbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.hfilters { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; min-width: 0; }
+.hfilters .fchips.cofilter + .fchips.pmfilter { margin-top: 0; }
+.htools { display: flex; flex: 1 1 340px; gap: 10px; align-items: center; min-width: 0; }
+.htools.many { flex-basis: 690px; }
+.htools .search { flex: 0 1 320px; width: auto; min-width: 140px; }
+.htools .btnrow { flex: none; margin-left: auto; }
+.search:placeholder-shown { text-overflow: ellipsis; }
+.plates:empty { display: none; }
+.pgroup .pgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr)); gap: 14px; margin-top: 0; }
+@media (min-width: 761px) {
+  body.at-home .sign .wrap { padding-top: 16px; }
+  body.at-home .sign-top { align-items: center; }
+  body.at-home .sign-top > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-width: 0; }
+  body.at-home .sign .co { flex-basis: 100%; margin: 0; }
+  body.at-home .sign h1 { font-size: 26px; }
+  body.at-home .sign .addr { margin: 0; }
+  body.at-home .tabs { margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  body.at-home .tabbar { grid-template-columns: repeat(3, 1fr); }
+  body.at-home .tabbar button { font-size: 12px; }
+  body.at-home .tabbar button span { font-stretch: 85%; }
+  .hbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hfilters { gap: 8px; }
+  .htools.many { flex-wrap: wrap; }
+  .htools .search { flex: 1 1 170px; min-width: 0; }
+  .htools.many .search { flex-basis: 100%; }
+  .htools.many .btnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .htools.many .btn { white-space: normal; text-align: center; }
+  .htools.many .primary { grid-column: 1 / -1; order: -1; }
+  .htools .btn.only:only-child { flex: 1; }
+}
+
+/* ---------- wide screens: the pages fill the window ---------- */
+@media (min-width: 1200px) {
+  body.has-side .wrap { max-width: none; padding-inline: var(--pad); }
+  body.has-side.at-home .sign .wrap { padding-block: 16px; }
+  body.has-side.at-home .sign h1 { font-size: 26px; }
+  .setgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  body.has-side .sign h1 { max-width: none; font-size: 28px; }
+  .ntext { max-width: 110ch; }
+}
+@media (min-width: 1500px) {   /* a job's Settings in two columns, its cards in their order */
+  .setcols { display: block; columns: 2; column-gap: 18px; }
+  .setcols > * { break-inside: avoid; margin-bottom: 18px; }
+}
+@container mt (min-width: 1100px) {   /* the budget's numbers spread out instead of leaving one wide gap */
+  .mhead, .mrow { grid-template-columns: minmax(0, 1fr) repeat(3, 13%) 15%; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -849,6 +929,20 @@ var TABS = [
   { id: 'steps', label: 'Steps', icon: '<path d="M3.5 6.5l1.8 1.8L8.6 5"/><path d="M11.5 7H20"/><path d="M3.5 12.5l1.8 1.8L8.6 11"/><path d="M11.5 13H20"/><circle cx="6" cy="18.5" r="1.9"/><path d="M11.5 19H20"/>' },
   { id: 'setup', label: 'Settings', icon: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>' }
 ];
+
+/* the homepage's pages: every project's steps, the project cards, and the app's links */
+var HOME = [
+  { id: 'overview', hash: 'home', label: 'Overview', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M9 9.5V20"/><path d="M12.3 14.8l1.8 1.8 3.4-3.6"/>' },
+  { id: 'projects', hash: 'project-list', label: 'Projects', icon: '<rect x="3.5" y="4" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="4" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.8" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.8" width="7.2" height="7.2" rx="1.6"/>' },
+  { id: 'settings', hash: 'home-settings', label: 'Settings', icon: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>' }
+];
+function homePage() { return HOME.filter(function (t) { return t.id === state.ui.home; })[0] || HOME[0]; }
+/** The homepage's page an address asks for, or ''. #projects was the list before it had pages: it opens the Overview. */
+function homeByHash(h) {
+  if (h === 'projects') return 'overview';
+  var t = HOME.filter(function (x) { return x.hash === h; })[0];
+  return t ? t.id : '';
+}
 
 /* =========================================================== storage */
 var store = {
@@ -1522,9 +1616,9 @@ var state = {
   sched: { info: null, at: 0, busy: false, err: '' },   // Settings > Job Schedule: the script's last full read of the schedule
   sync: { state: PREVIEW ? 'preview' : 'idle', msg: '' },
   ui: Object.assign({ tab: 'overview', laborView: 'crew', matFilter: '', matSearch: '', eqFilter: '', eqSearch: '', pSearch: '', noteFilter: '', noteSearch: '', chartTable: false,
-    project: '', lastProject: '', showClosed: false, pView: 'cards' }, store.get(KEYS.ui) || {}, { coFilter: null, pmFilter: null, crewCode: '' })
+    project: '', lastProject: '', showClosed: false }, store.get(KEYS.ui) || {}, { coFilter: null, pmFilter: null, crewCode: '', home: 'overview' })
 };
-function saveUi() { store.set(KEYS.ui, { tab: state.ui.tab, laborView: state.ui.laborView, project: state.ui.project, lastProject: state.ui.lastProject, pView: state.ui.pView }); }
+function saveUi() { store.set(KEYS.ui, { tab: state.ui.tab, laborView: state.ui.laborView, project: state.ui.project, lastProject: state.ui.lastProject }); }
 function bump() { version++; }
 function isMaster() { return PREVIEW || state.server.mode === 'master'; }
 function fullAccess() { return PREVIEW || state.server.access !== 'project'; }
@@ -1666,7 +1760,7 @@ function gotServer(res) {
   if (res.access) state.server.access = res.access;
   if (res.version) state.server.version = res.version;
   if (typeof res.scheduleLinked === 'boolean') state.server.schedLinked = res.scheduleLinked;
-  if (res.schedule && typeof res.schedule.linked === 'boolean') state.server.schedLinked = res.schedule.linked;
+  if (res.schedule && typeof res.schedule.linked === 'boolean') { state.server.schedLinked = res.schedule.linked; state.server.schedError = res.schedule.error || ''; }
   if (res.mode === 'master' && typeof res.home === 'string') {
     state.server.home = res.home;
     if (res.home) adoptHome(res.home);
@@ -1827,6 +1921,7 @@ function syncFailed(e) {
     return;
   }
   setSync('offline', e && e.message);
+  if (atList() && (!state.projectsAt || homePage().id === 'settings')) softRender();
   if (state.outbox.length) scheduleRetry();
 }
 function scheduleRetry() {
@@ -1856,12 +1951,29 @@ function del(t, id) { return { op: 'delete', table: t, id: id }; }
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-/** The job's pages in the left pane (wide screens): All projects, the job, its pages, Settings at the bottom. */
-function renderSide(on, s, entry) {
+/** The left pane on wide screens. On the homepage: Overview, Projects, and Settings at the bottom. In a job: back to all
+ *  projects, the job, its pages, Settings at the bottom. */
+function renderSide(kind, s, entry) {
   var el = $('#side');
-  document.body.classList.toggle('has-side', !!on);
-  el.hidden = !on;
-  if (!on) { el.innerHTML = ''; return; }
+  document.body.classList.toggle('has-side', !!kind);
+  document.body.classList.toggle('at-home', kind === 'home');
+  el.hidden = !kind;
+  if (!kind) { el.innerHTML = ''; return; }
+  var row = function (t, attrs, on, cnt) {
+    return '<button type="button" class="si" ' + attrs + (on ? ' aria-current="page"' : '') + '>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.icon + '</svg><span class="l">' + t.label + '</span>' + (cnt || '') + '</button>';
+  };
+  if (kind === 'home') {
+    var openN = state.projects.filter(function (e) { return e.status !== 'Closed'; }).length;
+    var hitem = function (t) {
+      return row(t, 'data-action="home" data-home="' + t.id + '"', homePage() === t,
+        t.id === 'projects' && openN ? '<span class="cnt" title="' + openN + ' open ' + plural(openN, 'project') + '">' + openN + '</span>' : '');
+    };
+    el.innerHTML = '<div class="side-head"><div class="side-job"><span class="nm">Project Tracker</span></div></div>' +
+      '<div class="side-nav">' + HOME.filter(function (t) { return t.id !== 'settings'; }).map(hitem).join('') + '</div>' +
+      '<div class="side-foot">' + HOME.filter(function (t) { return t.id === 'settings'; }).map(hitem).join('') + '</div>';
+    return;
+  }
   var name = s && s.name ? s.name : entry && entry.name ? entry.name : 'Project';
   var job = s && s.job ? s.job : entry && entry.job ? entry.job : '';
   var S = state.data && state.data.steps && state.data.steps.length && !stepsBlocked() ? model().steps : null;
@@ -1869,8 +1981,7 @@ function renderSide(on, s, entry) {
   var item = function (t) {
     var cnt = t.id === 'steps' && S && S.total ? '<span class="cnt" title="' + S.done + ' of ' + S.total + ' steps done">' + S.done + '/' + S.total + '</span>' :
       t.id === 'procure' && lateOrders ? '<span class="cnt late" title="' + lateOrders + ' ' + plural(lateOrders, 'order is', 'orders are') + ' late">' + lateOrders + ' late</span>' : '';
-    return '<button type="button" class="si" data-action="tab" data-tab="' + t.id + '"' + (state.ui.tab === t.id ? ' aria-current="page"' : '') + '>' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.icon + '</svg><span class="l">' + t.label + '</span>' + cnt + '</button>';
+    return row(t, 'data-action="tab" data-tab="' + t.id + '"', state.ui.tab === t.id, cnt);
   };
   var back = isMaster() && fullAccess() && state.pid;
   el.innerHTML = '<div class="side-head">' +
@@ -1878,6 +1989,12 @@ function renderSide(on, s, entry) {
     '<div class="side-job">' + (job ? '<span class="j">' + esc(job) + '</span>' : '') + '<span class="nm" title="' + esc(name) + '">' + esc(name) + '</span></div></div>' +
     '<div class="side-nav">' + TABS.filter(function (t) { return t.id !== 'setup'; }).map(item).join('') + '</div>' +
     '<div class="side-foot">' + TABS.filter(function (t) { return t.id === 'setup'; }).map(item).join('') + '</div>';
+}
+function homeButtons(cls) {
+  return HOME.map(function (t) {
+    return '<button type="button" data-action="home" data-home="' + t.id + '"' + (homePage() === t ? ' aria-current="page"' : '') + '>' +
+      (cls === 'bar' ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.icon + '</svg>' : '') + '<span>' + t.label + '</span></button>';
+  }).join('');
 }
 function tabButtons(cls) {
   return TABS.filter(function (t) { return cls !== 'bar' || t.id !== 'setup'; }).map(function (t) {
@@ -1887,6 +2004,8 @@ function tabButtons(cls) {
 }
 function render() {
   var connected = PREVIEW || !!state.conn;
+  var af = document.activeElement, navBox = af && af.closest ? af.closest('#side, #tabs, #tabbar') : null, navAt = '';
+  if (navBox && af.dataset.action) navAt = '[data-action="' + af.dataset.action + '"]' + (af.dataset.tab ? '[data-tab="' + af.dataset.tab + '"]' : '') + (af.dataset.home ? '[data-home="' + af.dataset.home + '"]' : '');
   var list = connected && atList();
   var d = state.data, entry = findProject(state.pid);
   var s = !list && d && (PREVIEW || (state.conn && state.ready)) ? d.settings : null;
@@ -1903,10 +2022,11 @@ function render() {
   coEl.innerHTML = co && co.short !== co.name ? '<span class="cl">' + esc(co.name) + '</span><span class="cs" title="' + esc(co.name) + '">' + esc(co.short) + '</span>' : esc(coName);
   coEl.hidden = !coName;
   if (list) {
-    var shown = shownProjects(), open = shown.filter(function (e) { return e.status !== 'Closed'; }).length, closed = shown.length - open;
-    $('#projName').textContent = 'Projects';
-    $('#projAddr').textContent = state.projects.length ? open + ' open' + (closed ? ', ' + closed + ' closed' : '') : (PREVIEW ? '' : state.server.name || '');
-    document.title = 'Projects - Project Tracker';
+    var page = homePage(), shown = homeList().list, open = shown.filter(function (e) { return e.status !== 'Closed'; }).length, closed = shown.length - open;
+    $('#projName').textContent = page.label;
+    $('#projAddr').textContent = page.id === 'settings' ? 'Links and connection' :
+      state.projects.length ? open + ' open' + (closed ? ', ' + closed + ' closed' : '') : (PREVIEW ? '' : state.server.name || '');
+    document.title = page.label + ' - Project Tracker';
   } else {
     var name = s && s.name ? s.name : entry && entry.name ? entry.name : 'Project Tracker';
     $('#projName').textContent = name;
@@ -1915,10 +2035,11 @@ function render() {
   }
   renderPlates();
   var tabs = connected && !list && (PREVIEW || state.ready || !!state.pid);
-  $('#tabs').innerHTML = tabs ? tabButtons('top') : '';
-  $('#tabbar').innerHTML = tabs ? tabButtons('bar') : '';
-  $('#tabbar').hidden = !tabs;
-  renderSide(tabs, s, entry);
+  $('#tabs').innerHTML = list ? homeButtons('top') : tabs ? tabButtons('top') : '';
+  $('#tabbar').innerHTML = list ? homeButtons('bar') : tabs ? tabButtons('bar') : '';
+  $('#tabbar').hidden = !tabs && !list;
+  renderSide(list ? 'home' : tabs ? 'job' : '', s, entry);
+  if (navAt) { var nb = $(navAt, navBox); if (nb) nb.focus({ preventScroll: true }); }
   $('#gearBtn').hidden = !tabs;
   if (state.ui.tab === 'setup') $('#gearBtn').setAttribute('aria-current', 'page'); else $('#gearBtn').removeAttribute('aria-current');
   renderSync();
@@ -1926,7 +2047,12 @@ function render() {
   var main = $('#main');
   pendingRender = false;
   if (!connected) { main.innerHTML = viewConnect(); return; }
-  if (list) { main.innerHTML = viewProjects(); return; }
+  if (list) {
+    var hp = homePage().id, sx = $('.sx-wrap', main), at = sx ? [sx.scrollLeft, sx.scrollTop] : null;
+    main.innerHTML = hp === 'projects' ? viewProjects() : hp === 'settings' ? viewHomeSettings() : viewHome();
+    if (at && (sx = $('.sx-wrap', main))) { sx.scrollLeft = at[0]; sx.scrollTop = at[1]; }   // a check or a refresh leaves the table where it was
+    return;
+  }
   if (!PREVIEW && !state.ready) { main.innerHTML = viewLoading(); return; }
   var v = state.ui.tab;
   main.innerHTML = v === 'budget' ? viewBudget() : v === 'materials' ? viewMaterials() : v === 'procure' ? viewProcure() : v === 'equipment' ? viewEquipment() : v === 'labor' ? viewLabor() :
@@ -1942,7 +2068,9 @@ function softRender() {
     renderSync(); renderPlates(); renderBanner();
     return;
   }
+  var sid = a && a.id && a.classList.contains('search') ? a.id : '', pos = sid ? a.selectionStart : 0;   // a list that arrives mid-search
   render();
+  if (sid && (a = document.getElementById(sid))) { a.focus({ preventScroll: true }); try { a.setSelectionRange(pos, pos); } catch (x) { /* ignore */ } }
 }
 document.addEventListener('focusout', function () { setTimeout(function () { if (pendingRender) softRender(); }, 0); });
 function viewLoading() {
@@ -2118,74 +2246,102 @@ function pmField(prefix, cur, full) {
   var old = scriptOlder('3.2.0'), names = pmNames(), id = 'pmNames_' + prefix;
   return fieldHtml({ prefix: prefix, name: 'pm', label: 'Project manager', value: cur, disabled: old, full: !!full, placeholder: 'Name',
     help: old ? 'Needs the new script: see the note at the top of the page.' :
-      names.length ? 'Pick a name already in use, spelled the same, so the filter on the Projects screen keeps the jobs together.' : 'The Projects screen can show one PM\'s jobs.' })
+      names.length ? 'Pick a name already in use, spelled the same, so the PM filter keeps the jobs together.' : 'The homepage can show one PM\'s jobs.' })
     .replace('<input ', '<input list="' + id + '" autocomplete="off" ') +
     '<datalist id="' + id + '">' + names.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('') + '</datalist>';
 }
-/** The Projects screen's order: by name, A to Z (case ignored, numbers in names read as numbers), then by job number. */
+/** The homepage's order: by name, A to Z (case ignored, numbers in names read as numbers), then by job number. */
 function byName(a, b) {
   var o = { sensitivity: 'base', numeric: true };
   return (a.name || 'Untitled project').localeCompare(b.name || 'Untitled project', 'en', o) || String(a.job || '').localeCompare(String(b.job || ''), 'en', o);
 }
-function viewProjects() {
-  var sheet = !PREVIEW, all = state.projects.slice().sort(byName), list = all;
-  // Filter by company once the list has more than one, and by PM once any job has one. The two work together:
-  // each row counts within the other's choice, and a button that would show nothing is greyed out.
-  var g = coGroups(all), pg = pmGroups(all), chips = '', scope = { co: null, pm: null };
+/** What the homepage's Overview and Projects both show: the projects its filters and search leave, by status, A to Z.
+ *  Filter by company once the list has more than one, and by PM once any job has one. The two work together: each row
+ *  counts within the other's choice, and a button that would show nothing is greyed out. */
+function homeList() {
+  var all = state.projects.slice().sort(byName), g = coGroups(all), pg = pmGroups(all);
+  var L = { all: all, list: all, chips: '', scope: { co: null, pm: null }, q: keyOf(state.ui.pSearch), groups: {} };
   if (g.keys.length < 2 || (state.ui.coFilter !== null && !Object.prototype.hasOwnProperty.call(g.n, state.ui.coFilter))) state.ui.coFilter = null;
   if (!pg.any || (state.ui.pmFilter !== null && pg.keys.indexOf(state.ui.pmFilter) < 0)) state.ui.pmFilter = null;
   var byCo = state.ui.coFilter === null ? all : all.filter(function (e) { return coKeyOf(e) === state.ui.coFilter; });
   var byPm = state.ui.pmFilter === null ? all : all.filter(function (e) { return pmKeyOf(e) === state.ui.pmFilter; });
-  list = state.ui.pmFilter === null ? byCo : byCo.filter(function (e) { return pmKeyOf(e) === state.ui.pmFilter; });
-  if (g.keys.length > 1) chips += coChips(g, countBy(byPm, coKeyOf), byPm.length);
-  if (pg.any) chips += pmChips(pg, countBy(byCo, pmKeyOf), byCo.length);
-  if (state.ui.coFilter !== null) scope.co = { k: state.ui.coFilter, name: g.title[state.ui.coFilter] };
-  if (state.ui.pmFilter !== null) scope.pm = { k: state.ui.pmFilter, name: pg.label[state.ui.pmFilter] };
-  if (sheet && !state.projectsAt && !list.length) {
-    var failed = state.sync.state === 'offline' || state.sync.state === 'error';
-    return '<div class="connect"><section class="card"><h2>' + (failed ? 'Could not load the project list' : 'Loading the project list') + '</h2>' +
-      '<p class="lead">' + esc(failed ? state.sync.msg : 'Getting your projects from the Projects sheet.') + '</p>' +
-      (failed ? '<div class="btnrow"><button type="button" class="btn primary" data-action="reload">Try again</button></div>' : '') + '</section>' + sheetCard() + '</div>';
-  }
-  var h = '<div class="stack">';
-  var newBtn = '<button type="button" class="btn primary" data-action="new-project"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New project</button>';
-  var addBtn = sheet ? '<button type="button" class="btn" data-action="add-sheet">Add an existing sheet</button>' : '';
-  if (!list.length) {
-    h += '<section class="card pempty"><h2>No projects yet</h2><p>' + (sheet ?
-      'Each project has its own Google Sheet. Add the tracker sheet a job already uses, by its link, or start a new project and the app makes the sheet.' :
-      'Start a project to try it out. In this preview, projects are kept in this browser only.') + '</p>' +
-      '<div class="btnrow">' + newBtn + addBtn + '</div></section>';
-  } else {
-    h += chips + portfolioCard(list, scope);
-    var q = keyOf(state.ui.pSearch), groups = {};
-    STATUS.forEach(function (st) { groups[st] = []; });
-    list.forEach(function (e) { if (!q || (keyOf(e.name) + ' ' + keyOf(e.job) + ' ' + keyOf(e.gc) + ' ' + keyOf(e.pm)).indexOf(q) >= 0) groups[e.status].push(e); });
-    var refresh = sheet ? '<button type="button" class="btn ghost" data-action="refresh-all"' + (state.refreshing ? ' disabled' : '') + '>' +
-      (state.refreshing ? 'Refreshing ' + state.refreshing.done + ' of ' + state.refreshing.total : 'Refresh numbers') + '</button>' : '';
-    var steps = pView() === 'steps';
-    var seg = '<div class="seg" role="group" aria-label="Show the projects as">' +
-      '<button type="button" data-action="p-view" data-view="cards" aria-pressed="' + !steps + '">Cards</button>' +
-      '<button type="button" data-action="p-view" data-view="steps" aria-pressed="' + steps + '">Steps</button></div>';
-    h += '<div class="toolbar ptools"><div class="grow">' + seg + (all.length > 5 || q ? '<input class="search" id="pSearch" type="search" placeholder="Search by name, job number, GC or PM" value="' + esc(state.ui.pSearch) + '" aria-label="Search projects">' : '') +
-      '</div><div class="btnrow">' + refresh + addBtn + newBtn + '</div></div>';
-    var shown = 0;
-    if (steps) { h += stepsTable(groups, q); shown = -1; }
-    else STATUS.forEach(function (st) {
-      var g = groups[st];
-      if (!g.length) return;
-      shown += g.length;
-      var head = '<div class="pgroup-head"><h2>' + esc(statusLabel(st)) + '</h2><span class="n">' + g.length + '</span></div>';
-      var grid = '<div class="pgrid">' + g.map(projectCard).join('') + '</div>';
-      if (st === 'Closed') h += '<details class="pmore pgroup" id="closedGroup"' + (state.ui.showClosed || q ? ' open' : '') + '><summary>' + head + '</summary>' + grid + '</details>';
-      else h += '<section class="pgroup">' + head + grid + '</section>';
-    });
-    if (!shown) h += '<p class="empty">No projects match "' + esc(state.ui.pSearch) + '".</p>';
-  }
-  h += sheet ? schedCard() + sheetCard() : previewCard();
+  L.list = state.ui.pmFilter === null ? byCo : byCo.filter(function (e) { return pmKeyOf(e) === state.ui.pmFilter; });
+  if (g.keys.length > 1) L.chips += coChips(g, countBy(byPm, coKeyOf), byPm.length);
+  if (pg.any) L.chips += pmChips(pg, countBy(byCo, pmKeyOf), byCo.length);
+  if (state.ui.coFilter !== null) L.scope.co = { k: state.ui.coFilter, name: g.title[state.ui.coFilter] };
+  if (state.ui.pmFilter !== null) L.scope.pm = { k: state.ui.pmFilter, name: pg.label[state.ui.pmFilter] };
+  STATUS.forEach(function (st) { L.groups[st] = []; });
+  L.list.forEach(function (e) {
+    if (!L.q || (keyOf(e.name) + ' ' + keyOf(e.job) + ' ' + keyOf(e.gc) + ' ' + keyOf(e.pm)).indexOf(L.q) >= 0) L.groups[e.status].push(e);
+  });
+  return L;
+}
+/** The list isn't here yet, or couldn't be loaded. '' when there is something to show. */
+function homeWait(L) {
+  if (PREVIEW || state.projectsAt || L.all.length) return '';
+  var failed = state.sync.state === 'offline' || state.sync.state === 'error';
+  return '<div class="connect"><section class="card"><h2>' + (failed ? 'Could not load the project list' : 'Loading the project list') + '</h2>' +
+    '<p class="lead">' + esc(failed ? state.sync.msg : 'Getting your projects from the Projects sheet.') + '</p>' +
+    (failed ? '<div class="btnrow"><button type="button" class="btn primary" data-action="reload">Try again</button>' +
+      '<button type="button" class="btn" data-action="home" data-home="settings">Check the connection</button></div>' : '') + '</section></div>';
+}
+var PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+function newProjectBtns() {
+  return (PREVIEW ? '' : '<button type="button" class="btn" data-action="add-sheet">Add an existing sheet</button>') +
+    '<button type="button" class="btn primary" data-action="new-project">' + PLUS + 'New project</button>';
+}
+function homeEmpty() {
+  return '<div class="stack"><section class="card pempty"><h2>No projects yet</h2><p>' + (!PREVIEW ?
+    'Each project has its own Google Sheet. Add the tracker sheet a job already uses, by its link, or start a new project and the app makes the sheet.' :
+    'Start a project to try it out. In this preview, projects are kept in this browser only.') + '</p><div class="btnrow">' + newProjectBtns() + '</div></section></div>';
+}
+/** The filters, the search and the page's buttons, in one bar. */
+function homeBar(L, refreshLabel, more) {
+  var search = L.all.length > 5 || L.q ? '<input class="search" id="pSearch" type="search" placeholder="Search by name, job number, GC or PM" value="' + esc(state.ui.pSearch) + '" aria-label="Search projects">' : '';
+  var refresh = PREVIEW ? '' : '<button type="button" class="btn' + (more ? '' : ' only') + '" data-action="refresh-all"' + (state.refreshing ? ' disabled' : '') + '>' +
+    (state.refreshing ? 'Refreshing ' + state.refreshing.done + ' of ' + state.refreshing.total : refreshLabel) + '</button>';
+  if (!L.chips && !search && !refresh && !more) return '';
+  return '<div class="hbar">' + (L.chips ? '<div class="hfilters">' + L.chips + '</div>' : '') + '<div class="htools' + (more ? ' many' : '') + '">' + search +
+    (refresh || more ? '<div class="btnrow">' + refresh + (more || '') + '</div>' : '') + '</div></div>';
+}
+/** The homepage: every project and its steps. No dollar figures here; those are on Projects. */
+function viewHome() {
+  var L = homeList(), wait = homeWait(L);
+  if (wait) return wait;
+  if (!L.all.length) return homeEmpty();
+  return '<div class="stack">' + homeBar(L, 'Refresh steps', '') + stepsTable(L.groups, L.q) + '</div>';
+}
+/** Every project as a card, with its numbers, and their totals. */
+function viewProjects() {
+  var L = homeList(), wait = homeWait(L), shown = 0;
+  if (wait) return wait;
+  if (!L.all.length) return homeEmpty();
+  var h = '<div class="stack">' + homeBar(L, 'Refresh numbers', newProjectBtns()) + portfolioCard(L.list, L.scope);
+  STATUS.forEach(function (st) {
+    var g = L.groups[st];
+    if (!g.length) return;
+    shown += g.length;
+    var head = '<div class="pgroup-head"><h2>' + esc(statusLabel(st)) + '</h2><span class="n">' + g.length + '</span></div>';
+    var grid = '<div class="pgrid">' + g.map(projectCard).join('') + '</div>';
+    if (st === 'Closed') h += '<details class="pmore pgroup" id="closedGroup"' + (state.ui.showClosed || L.q ? ' open' : '') + '><summary>' + head + '</summary>' + grid + '</details>';
+    else h += '<section class="pgroup">' + head + grid + '</section>';
+  });
+  if (!shown) h += '<p class="empty">No projects match "' + esc(state.ui.pSearch) + '".</p>';
   return h + '</div>';
 }
-/* ----- the Steps table on the Projects screen (3.4): every job's steps, one column per default step ----- */
-function pView() { return state.ui.pView === 'steps' ? 'steps' : 'cards'; }
+/** The app's links, for every job at once: the Job Schedule and this device's connection. */
+function viewHomeSettings() {
+  return '<div class="stack setgrid">' + (PREVIEW ? previewLinks() + previewCard() : schedCard() + sheetCard()) + '</div>';
+}
+/** The preview has no Google Sheet behind it, so its Settings only say what goes there. */
+function previewLinks() {
+  var note = function (t) { return '<p class="cnote quiet" style="margin:0"><span>' + t + '</span></p>'; };
+  return '<section class="card"><div class="card-head"><div><h2>Job Schedule</h2><p>Each job takes its start from the Active Job Schedule, matched by Job No., and its Procurement page can bring in the schedule\'s lead times.</p></div></div>' +
+    note('Not in this preview: it needs the Google Sheets. In the GitHub version you paste the schedule\'s link here, and check or remove it.') + '</section>' +
+    '<section class="card"><div class="card-head"><div><h2>Connection</h2><p>The Google Sheets this device saves to.</p></div></div>' +
+    note('Not in this preview. In the GitHub version: the link to the Projects sheet, the setup link for other devices, the access key, and Disconnect.') + '</section>';
+}
+/* ----- the Overview's table (3.4): every job's steps, one column per default step ----- */
 var stepsMemo = {};
 /** A job's steps for the table: this device's copy when it holds changes the Projects sheet hasn't (or is newer), else
  *  the Projects sheet's Steps Data with this device's unsaved changes on top. null: not read since the 3.4 script. */
@@ -2232,7 +2388,7 @@ function stepsTable(groups, q) {
   var cols = SCHEMA.stepDefaults || [], n = cols.length + 2;
   if (!PREVIEW && scriptOlder('3.4.0')) {
     return '<section class="card"><div class="cnote" style="margin:0"><div><b>The steps table needs the new script.</b> Paste the new Code.gs into Apps Script and deploy a new ' +
-      'version (see the note at the top of the page). Until then, each job\'s steps are on its own <b>Steps</b> page.</div></div></section>';
+      'version (see the note at the top of the page). Until then, the jobs are under <b>Projects</b>, and each job\'s steps are on its own <b>Steps</b> page.</div></div></section>';
   }
   var head = '<thead><tr><th scope="col" class="sx-proj">Project</th>' + cols.map(function (c) { return '<th scope="col" class="sx-h"><span>' + esc(c.step) + '</span></th>'; }).join('') +
     '<th scope="col" class="sx-h sx-own"><span>Job\'s own steps</span></th></tr></thead>';
@@ -2248,18 +2404,18 @@ function stepsTable(groups, q) {
       '</th></tr>' + (open ? g.map(function (e) { return stepsRow(e, cols); }).join('') : '') + '</tbody>';
   });
   if (!shown) return '<p class="empty">No projects match "' + esc(state.ui.pSearch) + '".</p>';
-  return '<section class="card sx-card"><div class="sx-wrap" role="region" aria-label="Every project\'s steps" tabindex="0"><table class="sx" id="stepsTable">' + head + body + '</table></div>' +
+  return '<section class="card sx-card"><div class="sx-wrap" role="region" aria-label="Every project\'s steps" tabindex="0"><table class="sx" id="stepsTable" style="--n:' + cols.length + '">' + head + body + '</table></div>' +
     '<p class="sx-foot">Tap a box to check or uncheck a step: the app asks first. For a step\'s date, notes or order, open the job (tap its name). ' +
-    (PREVIEW ? '' : 'Each job\'s steps are as of its last refresh; <b>Refresh numbers</b> reads every open job again.') + '</p></section>';
+    (PREVIEW ? '' : 'Each job\'s steps are as of its last refresh; <b>Refresh steps</b> reads every open job again.') + '</p></section>';
 }
 function stepsRow(e, cols) {
   var J = jobSteps(e), S = J && J.S, co = companyOf(e.company), wait = stepsWaiting(e.id);
   var lead = '<th scope="row" class="sx-proj' + (e.status === 'Closed' ? ' closed' : '') + '"' + (co ? ' data-co="' + co.key + '"' : '') + '>' +
     '<button type="button" class="sx-name" data-action="open-project" data-id="' + esc(e.id) + '" data-tab="steps">' +
-    '<span class="j">' + esc(e.job || 'No job number') + '</span><span class="nm">' + esc(e.name || 'Untitled project') + '</span>' +
-    (S && S.total ? '<span class="dn">' + S.done + ' of ' + S.total + ' done</span>' : '') + '</button></th>';
+    '<span class="tp"><span class="j">' + esc(e.job || 'No job number') + '</span>' + (S && S.total ? '<span class="dn">' + S.done + ' of ' + S.total + ' done</span>' : '') + '</span>' +
+    '<span class="nm">' + esc(e.name || 'Untitled project') + '</span></button></th>';
   var msg = function (t) { return '<tr>' + lead + '<td class="sx-msg" colspan="' + (cols.length + 1) + '"><span>' + t + '</span></td></tr>'; };
-  if (!J) return msg(e.status === 'Closed' ? 'Not read yet: open the job once to show its steps here.' : 'Not read yet: tap <b>Refresh numbers</b>, or open the job.');
+  if (!J) return msg(e.status === 'Closed' ? 'Not read yet: open the job once to show its steps here.' : 'Not read yet: tap <b>Refresh steps</b>, or open the job.');
   if (!S.list.length) return msg('No steps on this job yet. Open it to add them.');
   return '<tr>' + lead + cols.map(function (c) { return stepCell(e, J.by[c.id], c.step, S.next, wait); }).join('') + ownCell(e, J) + '</tr>';
 }
@@ -2308,7 +2464,7 @@ function commitTo(pid, ops, msg) {
 /** Tap a box: check it (with the day it was done) or uncheck it, but only after saying yes. */
 function confirmStep(pid, id) {
   var e = findProject(pid), J = e && jobSteps(e), x = J && J.S.list.filter(function (y) { return y.r.id === id; })[0];
-  if (!x) { toast('That step is gone. It may have been changed on another device: tap Refresh numbers.', 5200); return; }
+  if (!x) { toast('That step is gone. It may have been changed on another device: tap Refresh steps.', 5200); return; }
   var done = x.state === 'done', nm = x.name || 'This step', job = projectLabel(e);
   var body = '<div class="sx-ask full"><div><span class="k">Step</span><b>' + esc(nm) + '</b></div><div><span class="k">Project</span><b>' + esc(job) + '</b></div></div>';
   if (done) {
@@ -3771,7 +3927,7 @@ function schedStartField(s) {
       help: 'From the Job Schedule: ' + (j.startAct || 'field work') + ' starts ' + fmtDate(j.start) + '. Change it in the Job Schedule.' });
   }
   if (sc && keyOf(sc.jobNo) === keyOf(s.job)) {
-    if (sc.error) help = 'The Job Schedule couldn\'t be read just now, so this is the start the sheet has.';
+    if (sc.error) help = 'The Job Schedule couldn\'t be read just now, so this is the start the sheet has.' + (isMaster() && fullAccess() ? ' The homepage\'s Settings say why.' : '');
     else if (!s.job) help = 'Give the job its Job No. and the Job Schedule fills this in.';
     else if (sc.dup) help = 'Job No. ' + s.job + ' is on ' + sc.dup.length + ' jobs in the Job Schedule (' + sc.dup.join(', ') + '). Fix it there; until then, type the start here.';
     else if (!sc.job) help = 'Job No. ' + s.job + ' isn\'t on the Job Schedule, so type the start here.';
@@ -3811,7 +3967,7 @@ function schedCard() {
       '<div class="form-actions" style="position:static;grid-column:1/-1;border:0;padding:0;margin:0"><span class="form-err" id="schedErr"></span>' +
       '<div class="r"><button type="submit" class="btn primary"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Checking the sheet' : 'Link the schedule') + '</button></div></div></form></section>';
   }
-  var err = (i ? '' : S.info && S.info.error) || (m && m.error) || S.err;
+  var err = (i ? '' : S.info && S.info.error) || (m && m.error) || S.err || (i ? '' : state.server.schedError || '');
   var name = (i && i.name) || (m && m.name) || '', url = (i && i.url) || (m && m.url) || '';
   h += '<dl class="kv"><dt>Sheet</dt><dd>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(name || 'Open') + '</a>' : esc(name || 'Linked')) + '</dd>';
   if (i) {
@@ -3947,7 +4103,7 @@ function formBringLeads() {
   });
 }
 function viewSetup() {
-  var d = state.data, s = d.settings, m = model(), h = '<div class="stack">';
+  var d = state.data, s = d.settings, m = model(), h = '<div class="stack setcols">';
   h += projectsCard();
   var old24 = scriptOlder('2.4.0'), needNew = 'Needs the new script: see the note at the top of the page.';
   h += '<section class="card"><div class="card-head"><div><h2>Project</h2><p>Name, company, address, dates, contract, general contractor and project manager.</p></div></div>' +
@@ -3973,7 +4129,7 @@ function viewSetup() {
     }).join('') : '<p class="empty">No non-work days yet.</p>') + '</section>';
 
   if (isMaster() && fullAccess()) h += listCard();
-  h += PREVIEW ? previewCard() : schedCard() + sheetCard();
+  h += PREVIEW ? previewCard() : (isMaster() && fullAccess() ? '' : schedCard()) + sheetCard();
   h += '</div>';
   return h;
 }
@@ -4005,30 +4161,33 @@ function previewCard() {
     '<p class="hint" style="margin:10px 0 0;font-size:13px;color:var(--ink-3)">Resetting removes the projects you added here and puts the workbook data back.</p></section>';
 }
 function sheetCard() {
-  var c = state.conn, list = atList(), master = isMaster(), e = findProject(state.pid);
+  var c = state.conn, list = atList(), master = isMaster(), e = findProject(state.pid), inJob = !list && master && fullAccess();
   var mask = c.key.length > 4 ? c.key.replace(/[0-9a-z]/gi, '•').slice(0, -4) + c.key.slice(-4) : '••••';
   var lead = !master ? 'This job\'s Google Sheet. Every change is saved to it, and this device keeps a copy for when you are offline.' :
     !fullAccess() ? 'This device can open this project only. Every change is saved to its Google Sheet.' :
+    inJob ? 'This project\'s own sheet. Every change is saved to it, and this device keeps a copy for when you are offline.' :
     'Each project has its own Google Sheet; the Projects sheet lists them. This device keeps a copy for when you are offline.';
   var rows = '';
   if (!master) rows += '<dt>Sheet</dt><dd>' + esc(state.meta.name || 'Connected') + '</dd>';
   else {
-    if (fullAccess()) rows += '<dt>Projects sheet</dt><dd>' + (state.server.sheetUrl ? '<a href="' + esc(state.server.sheetUrl) + '" target="_blank" rel="noopener">' + esc(state.server.name || 'Open') + '</a>' : esc(state.server.name || 'Connected')) + '</dd>';
+    if (list && fullAccess()) rows += '<dt>Projects sheet</dt><dd>' + (state.server.sheetUrl ? '<a href="' + esc(state.server.sheetUrl) + '" target="_blank" rel="noopener">' + esc(state.server.name || 'Open') + '</a>' : esc(state.server.name || 'Connected')) + '</dd>';
     if (!list) rows += '<dt>This project\'s sheet</dt><dd>' + (e && e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(state.meta.name || 'Open') + '</a>' : esc(state.meta.name || '')) + '</dd>';
   }
   if (!list) rows += '<dt>Last loaded</dt><dd>' + esc(state.meta.lastLoad ? timeAgo(state.meta.lastLoad) : 'not yet') + '</dd>';
   else rows += '<dt>List loaded</dt><dd>' + esc(state.projectsAt ? timeAgo(state.projectsAt) : 'not yet') + '</dd>';
   var here = list ? state.outbox.length : pendingFor(state.pid).length;
-  rows += '<dt>Waiting to save</dt><dd>' + here + ' ' + plural(here, 'change') + (!list && master && state.outbox.length > here ? ' here, ' + state.outbox.length + ' in all' : '') + '</dd>' +
-    '<dt>Web app URL</dt><dd class="cond">' + esc(c.url) + '</dd><dt>Access key</dt><dd class="cond" id="keyShown">' + esc(mask) + '</dd>';
+  rows += '<dt>Waiting to save</dt><dd>' + here + ' ' + plural(here, 'change') + (!list && master && state.outbox.length > here ? ' here, ' + state.outbox.length + ' in all' : '') + '</dd>';
+  if (!inJob) rows += '<dt>Web app URL</dt><dd class="cond">' + esc(c.url) + '</dd><dt>Access key</dt><dd class="cond" id="keyShown">' + esc(mask) + '</dd>';
   return '<section class="card" id="connCard"><div class="card-head"><div><h2>' + (master && fullAccess() && list ? 'Connection' : 'Google Sheet') + '</h2><p>' + esc(lead) + '</p></div></div>' +
     '<dl class="kv">' + rows + '</dl>' +
     (state.sync.msg && (state.sync.state === 'error' || state.sync.state === 'offline') ? '<p class="form-err" style="margin:12px 0 0">' + esc(state.sync.msg) + '</p>' : '') +
     (!master ? '<p class="hint" style="margin:12px 0 0;font-size:13px;color:var(--ink-3)">This sheet tracks one job. To keep several jobs in one app, set up a Projects sheet: the guide has the steps.</p>' : '') +
+    (inJob ? '<p class="hint" style="margin:12px 0 0;font-size:13px;color:var(--ink-3)">The Job Schedule link, the setup links and the connection are in the homepage\'s Settings.</p>' : '') +
     '<div class="btnrow" style="margin-top:16px"><button type="button" class="btn" data-action="reload">' + (list ? 'Reload the list' : 'Reload from sheet') + '</button>' +
+    (inJob ? '<button type="button" class="btn" data-action="home" data-home="settings">Links and connection</button></div></section>' :
     '<button type="button" class="btn" data-action="copy-link">' + (master && fullAccess() ? 'Copy setup link (all projects)' : 'Copy setup link for another device') + '</button>' +
     '<button type="button" class="btn" data-action="show-key">Show key</button>' +
-    '<button type="button" class="btn danger" data-action="disconnect" id="disconnectBtn">Disconnect this device</button></div></section>';
+    '<button type="button" class="btn danger" data-action="disconnect" id="disconnectBtn">Disconnect this device</button></div></section>');
 }
 function timeAgo(t) {
   var s = Math.round((Date.now() - t) / 1000);
@@ -5018,14 +5177,14 @@ function saveListEntry(f) {
 function removeProject() {
   var pid = state.pid, e = findProject(pid);
   if (!e) return;
-  if (PREVIEW) { pv.remove(pid); state.pid = ''; showProjects(); toast('"' + e.name + '" removed'); return; }
+  if (PREVIEW) { pv.remove(pid); state.pid = ''; showHome('projects'); toast('"' + e.name + '" removed'); return; }
   queueNet(function () { return call('removeProject', { project: pid }); }).then(function () {
     state.projects = state.projects.filter(function (x) { return x.id !== pid; });
     state.outbox = state.outbox.filter(function (o) { return (o.project || SINGLE) !== pid; });
     saveOutbox(); saveServer();
     if (state.pid === pid) state.pid = '';   // so leaving it does not save its copy again
     store.del(KEYS.cache + pid);
-    showProjects();
+    showHome('projects');
     toast('"' + e.name + '" is off the list. Its Google Sheet is still in Drive.', 5000);
   }, function (x) { toast((x && x.message) || 'Could not remove it. Check the connection and try again.', 5000); });
 }
@@ -5039,7 +5198,7 @@ function enableProjects(btn) {
     state.projects = (res.projects || []).map(normEntry);
     state.projectsAt = Date.now();
     saveServer();
-    showProjects();
+    showHome('projects');
     toast('The project list is on. Add jobs with New project or Add an existing sheet.', 5200);
   }, function (err) {
     btn.disabled = false;
@@ -5063,7 +5222,7 @@ function refreshAll() {
     state.refreshing = null;
     state.projectsAt = Date.now(); saveServer();
     softRender();
-    toast(failed ? failed + ' of ' + list.length + ' projects could not be refreshed' : 'Numbers refreshed from ' + list.length + ' ' + plural(list.length, 'sheet'), 4200);
+    toast(failed ? failed + ' of ' + list.length + ' projects could not be refreshed' : (atList() && homePage().id === 'overview' ? 'Steps' : 'Numbers') + ' refreshed from ' + list.length + ' ' + plural(list.length, 'sheet'), 4200);
   });
 }
 
@@ -5102,13 +5261,15 @@ function openProject(pid, tab) {
   go(tab || 'overview');
   if (!PREVIEW) load({ quiet: state.ready }).catch(noop);
 }
-function showProjects() {
+/** The homepage: the page asked for, or the one last shown (the app starts on Overview). */
+function showHome(page) {
   if (!isMaster() || !fullAccess()) { go('overview'); return; }
+  if (page) state.ui.home = page;
   if (state.pid) saveCache();
   state.pid = ''; state.ui.project = ''; saveUi();
   state.data = emptyData(); state.meta = blankMeta(); state.ready = true; bump();
   if (!PREVIEW && (state.sync.state === 'error' || state.sync.state === 'loading')) setSync(state.outbox.length ? 'saving' : 'idle');
-  setHash('projects');
+  setHash(homePage().hash);
   render();
   window.scrollTo(0, 0);
   if (!PREVIEW && Date.now() - state.projectsAt > 15000) loadProjects({ quiet: true }).catch(noop);
@@ -5122,11 +5283,11 @@ function pickProject() {
 }
 function setHash(h) { if (('#' + h) !== location.hash) { try { history.replaceState(null, '', '#' + h); } catch (e) { /* sandboxed */ } } }
 function go(tab) {
-  if (tab === 'projects') { showProjects(); return; }
+  if (tab === 'projects') { showHome(); return; }
   if (!TABS.some(function (t) { return t.id === tab; })) tab = 'overview';
   if (atList()) {
     var pid = pickProject();
-    if (pid) openProject(pid, tab); else showProjects();
+    if (pid) openProject(pid, tab); else showHome();
     return;
   }
   state.ui.tab = tab;
@@ -5151,9 +5312,9 @@ document.addEventListener('click', function (e) {
   if (!el) return;
   var a = el.dataset.action;
   if (a === 'tab') { e.preventDefault(); go(el.dataset.tab); }
-  else if (a === 'projects') showProjects();
+  else if (a === 'projects') showHome();
+  else if (a === 'home') showHome(el.dataset.home);
   else if (a === 'open-project') openProject(el.dataset.id, el.dataset.tab || undefined);
-  else if (a === 'p-view') { state.ui.pView = el.dataset.view === 'steps' ? 'steps' : 'cards'; saveUi(); render(); }
   else if (a === 'sx-step') confirmStep(el.dataset.pid, el.dataset.id);
   else if (a === 'sx-own') showOwnSteps(el.dataset.pid);
   else if (a === 'sx-closed') { state.ui.showClosed = !state.ui.showClosed; render(); }
@@ -5168,8 +5329,8 @@ document.addEventListener('click', function (e) {
     arm(el, w ? 'Tap again: ' + w + ' waiting ' + plural(w, 'change is', 'changes are') + ' dropped' : PREVIEW ? 'Tap again to delete it' : 'Tap again to remove', removeProject);
   }
   else if (a === 'sync-info') {
-    if (atList() || !state.conn && !PREVIEW) { var cc = $('#connCard'); if (cc) cc.scrollIntoView({ block: 'start' }); }
-    else go('setup');
+    if (atList()) { showHome('settings'); var cc = $('#connCard'); if (cc) cc.scrollIntoView({ block: 'nearest' }); }
+    else if (state.conn || PREVIEW) go('setup');
   }
   else if (a === 'pending-dismiss') { state.pendingConn = null; renderBanner(); }
   else if (a === 'pending-connect') {
@@ -5238,7 +5399,7 @@ document.addEventListener('click', function (e) {
       var wasList = atList(), tab = state.ui.tab;
       pv.reset();
       state.pid = '';
-      if (wasList) showProjects(); else openProject('shu', tab);
+      if (wasList) showHome(); else openProject('shu', tab);
       toast('Preview reset to the workbook data');
     });
   }
@@ -5395,7 +5556,7 @@ function connect(f) {
       return null;
     }
     state.pid = '';
-    showProjects();
+    showHome('overview');
     return loadProjects().then(function () { toast('Connected to "' + (p.name || 'your Projects sheet') + '"'); });
   }).catch(function (e2) {
     if (pinged) return;   // connected; a failed first load shows on the loading screen
@@ -5434,7 +5595,7 @@ function restoreLocal() {
   var ob = store.get(KEYS.outbox);
   if (ob && ob.url === c.url && Array.isArray(ob.ops)) state.outbox = ob.ops;
 }
-var startTab = '', startList = false, startLink = null;
+var startTab = '', startLink = null;
 /** A setup link: same connection (nothing to do), the project of a connection that opens everything (open it),
  *  or another sheet or key (connect, unless changes are still waiting for the current sheet). */
 function takeLink(link) {
@@ -5462,10 +5623,7 @@ function startConnected() {
   if (state.server.mode === 'single') pid = SINGLE;
   else if (!fullAccess()) pid = state.conn.project || '';
   else if (startLink && startLink.p) pid = startLink.p;
-  else if (!startList) {
-    if (startTab) pid = pickProject();
-    else if (state.ui.project && (findProject(state.ui.project) || !state.projectsAt)) pid = state.ui.project;
-  }
+  else if (startTab) pid = pickProject();
   startLink = null;
   if (pid) {
     enterProject(pid);
@@ -5476,7 +5634,7 @@ function startConnected() {
   } else {
     state.pid = ''; state.data = emptyData(); state.ready = true; bump();
     var wantTab = startTab;
-    setHash('projects');
+    setHash(homePage().hash);
     render();
     if (state.outbox.length) flush();
     if (wantTab && fullAccess() && !state.projectsAt) {   // a link to a page: open the job once the list is known
@@ -5490,16 +5648,12 @@ function startConnected() {
 function boot() {
   var h = (location.hash || '').replace('#', '');
   if (TABS.some(function (t) { return t.id === h; })) { startTab = h; state.ui.tab = h; }
-  startList = h === 'projects';
+  state.ui.home = homeByHash(h) || 'overview';
   if (PREVIEW) {
     pv.init();
-    var pid = '';
-    if (!startList) {
-      if (startTab) pid = pickProject();
-      else if (state.ui.project && findProject(state.ui.project)) pid = state.ui.project;
-    }
+    var pid = startTab ? pickProject() : '';
     if (pid) { enterProject(pid); state.ui.tab = startTab || state.ui.tab || 'overview'; setHash(state.ui.tab); render(); }
-    else showProjects();
+    else showHome();
     return;
   }
   var link = readHashConnect();
@@ -5542,7 +5696,8 @@ window.addEventListener('hashchange', function () {
     return;
   }
   var h = (location.hash || '').replace('#', '');
-  if (h === 'projects') { if (!atList()) showProjects(); }
+  var hm = homeByHash(h);
+  if (hm) { if (!atList() || hm !== homePage().id) showHome(hm); }
   else if (TABS.some(function (t) { return t.id === h; }) && (h !== state.ui.tab || atList())) go(h);
 });
 window.__tracker = { state: state, model: model, compute: compute, evalExpr: evalExpr, parseNumField: parseNumField, workdays: workdays, cardNums: cardNums };
